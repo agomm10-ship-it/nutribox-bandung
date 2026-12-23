@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriBox Healthy Catering Bandung — Self-Heating Meal Prep</title>
+</head>
+<body style="margin:0;padding:0;background:#faf9f5;">
+
+<!-- =========================================================================
+  MULAI COPY DARI SINI UNTUK WORDPRESS (Gutenberg "Custom HTML" / Elementor "HTML Widget")
+  Semua CSS, konfigurasi Tailwind, dan JavaScript di-scope ke namespace .nutribox-wp
+  agar TIDAK bentrok dengan tema, header, footer, atau plugin WordPress Anda.
+========================================================================== -->
+
+<!-- Google Fonts (Fraunces + Plus Jakarta Sans) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS CDN (Safe Scoped Mode: Preflight OFF + Important .nutribox-wp) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    important: '.nutribox-wp',
+    corePlugins: {
+      preflight: false,
+    },
+    theme: {
+      extend: {
+        colors: {
+          forest: {
+            950: '#0a291f',
+            900: '#0f3d2e',
+            800: '#16523e',
+            700: '#1e6b51',
+            100: '#e6f0ea',
+            50: '#f3f7f4',
+          },
+          ember: {
+            600: '#c45824',
+            500: '#d96b38',
+            400: '#e8873c',
+            100: '#fdeee6',
+            50: '#fff7f2',
+          },
+          cream: '#faf9f5',
+          ink: '#17211d',
+          muted: '#526059',
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        },
+        boxShadow: {
+          soft: '0 10px 30px -12px rgba(15, 61, 46, 0.12)',
+          card: '0 16px 40px -20px rgba(15, 61, 46, 0.18)',
+          float: '0 20px 45px -15px rgba(15, 61, 46, 0.25)',
+        },
+      },
+    },
+  };
+</script>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+<!-- Scoped Stylesheet (100% under .nutribox-wp) -->
+<style>
+  .nutribox-wp {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #17211d;
+    background-color: #faf9f5;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    width: 100%;
+    overflow-x: clip;
+    font-size: 16px;
+  }
+
+  .nutribox-wp,
+  .nutribox-wp *,
+  .nutribox-wp *::before,
+  .nutribox-wp *::after {
+    box-sizing: border-box;
+  }
+
+  .nutribox-wp h1,
+  .nutribox-wp h2,
+  .nutribox-wp h3,
+  .nutribox-wp h4,
+  .nutribox-wp p,
+  .nutribox-wp ul,
+  .nutribox-wp ol,
+  .nutribox-wp figure,
+  .nutribox-wp blockquote {
+    margin: 0;
+    padding: 0;
+  }
+
+  .nutribox-wp ul,
+  .nutribox-wp ol {
+    list-style: none;
+  }
+
+  .nutribox-wp a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .nutribox-wp img,
+  .nutribox-wp svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  .nutribox-wp button,
+  .nutribox-wp input,
+  .nutribox-wp select,
+  .nutribox-wp textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .nutribox-wp button {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: inherit;
+  }
+
+  .nutribox-wp button:focus-visible,
+  .nutribox-wp a:focus-visible,
+  .nutribox-wp input:focus-visible,
+  .nutribox-wp select:focus-visible {
+    outline: 2px solid #d96b38;
+    outline-offset: 2px;
+  }
+
+  .nutribox-wp .nb-font-display {
+    font-family: 'Fraunces', Georgia, Cambria, serif;
+  }
+
+  .nutribox-wp .nb-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .nutribox-wp .nb-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  .nutribox-wp .nb-glass {
+    background: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Subtle steam animation for self-heating hero badge */
+  @keyframes nb-steam-rise {
+    0% { transform: translateY(4px) scaleX(1); opacity: 0; }
+    40% { opacity: 0.9; }
+    100% { transform: translateY(-10px) scaleX(1.15); opacity: 0; }
+  }
+
+  .nutribox-wp .nb-steam-1 { animation: nb-steam-rise 2.2s ease-in-out infinite; }
+  .nutribox-wp .nb-steam-2 { animation: nb-steam-rise 2.2s ease-in-out 0.6s infinite; }
+  .nutribox-wp .nb-steam-3 { animation: nb-steam-rise 2.2s ease-in-out 1.2s infinite; }
+
+  /* Highlight pulse when jumping from Matriks Ceklis */
+  @keyframes nb-highlight-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 107, 56, 0.55); }
+    50% { box-shadow: 0 0 0 10px rgba(217, 107, 56, 0.12); }
+    100% { box-shadow: 0 0 0 0 rgba(217, 107, 56, 0); }
+  }
+
+  .nutribox-wp .nb-spotlight {
+    animation: nb-highlight-pulse 1.6s ease-out 2;
+    border-radius: 1.5rem;
+  }
+
+  /* Custom range slider */
+  .nutribox-wp input[type="range"].nb-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 9999px;
+    background: #d8e5dd;
+    outline: none;
+  }
+
+  .nutribox-wp input[type="range"].nb-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #d96b38;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 61, 46, 0.25);
+    cursor: pointer;
+  }
+
+  .nutribox-wp input[type="range"].nb-range::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background: #d96b38;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(15, 61, 46, 0.25);
+    cursor: pointer;
+  }
+
+  /* Slide-over drawer transitions */
+  .nutribox-wp .nb-drawer-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .nutribox-wp .nb-drawer-backdrop.nb-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nutribox-wp .nb-drawer-panel {
+    transform: translateX(100%);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nutribox-wp .nb-drawer-panel.nb-open {
+    transform: translateX(0);
+  }
+
+  /* Toast notification */
+  .nutribox-wp .nb-toast {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .nutribox-wp .nb-toast.nb-show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Scoped scrollbar for table on mobile */
+  .nutribox-wp .nb-scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nutribox-wp table.nb-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+  }
+
+  .nutribox-wp table.nb-table th,
+  .nutribox-wp table.nb-table td {
+    border: 0;
+    vertical-align: middle;
+  }
+</style>
+
+<!-- ROOT WRAPPER -->
+<div class="nutribox-wp" id="nb-root">
+
+  <!-- 1. TOP PROMO BAR (Promotion) -->
+  <div id="nb-promo-bar" class="bg-forest-900 text-white text-xs sm:text-sm">
+    <div class="nb-container py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-ember-500 text-white font-bold text-[11px] uppercase tracking-wide">Trial Pack</span>
+        <span class="text-white/95">
+          Diskon <strong>20%</strong> pesanan pertama + Gratis <em>Self-Heating Pad</em>! Kode:
+          <button type="button" data-action="apply-promo-top" class="underline decoration-ember-400 underline-offset-2 font-bold text-ember-100 hover:text-white ml-0.5">COBAHANGAT</button>
+        </span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" data-action="apply-promo-top" class="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-xs transition">
+          Klaim Promo →
+        </button>
+        <button type="button" data-action="dismiss-bar" aria-label="Tutup banner promo" class="text-white/70 hover:text-white text-base leading-none px-1">×</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 nb-glass border-b border-forest-900/10">
+    <div class="nb-container h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#nb-hero" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-forest-900 text-white flex items-center justify-center shadow-soft">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3c1.5 2 1.5 3.5 0 5"/>
+            <path d="M8 4c1.2 1.6 1.2 2.8 0 4"/>
+            <path d="M16 4c1.2 1.6 1.2 2.8 0 4"/>
+            <path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/>
+            <path d="M3 11h18"/>
+          </svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block nb-font-display font-bold text-lg text-forest-900 tracking-tight">NutriBox</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-ember-600">Bandung • Self-Heating</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-forest-900/80" aria-label="Navigasi utama">
+        <a href="#nb-keunggulan" class="hover:text-ember-600 transition">CVP &amp; USP</a>
+        <a href="#nb-kebutuhan" class="hover:text-ember-600 transition">Cek Kebutuhan</a>
+        <a href="#nb-menu" class="hover:text-ember-600 transition">Menu &amp; STPD</a>
+        <a href="#nb-harga" class="hover:text-ember-600 transition">Paket &amp; Harga</a>
+        <a href="#nb-area" class="hover:text-ember-600 transition">Area Bandung</a>
+        <a href="#nb-insights" class="hover:text-ember-600 transition">Brand Insights</a>
+        <a href="#nb-ceklis" class="hover:text-ember-600 transition inline-flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-ember-500"></span>Ceklis Sidang
+        </a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button type="button" data-action="open-cart" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold transition shadow-soft">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="nb-nav-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-ember-500 text-white text-xs font-bold">0</span>
+        </button>
+
+        <button type="button" data-action="toggle-mobile-nav" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-forest-900/15 text-forest-900 hover:bg-forest-50 transition">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="nb-mobile-nav" class="hidden lg:hidden border-t border-forest-900/10 bg-cream">
+      <div class="nb-container py-4 flex flex-col gap-3 text-sm font-semibold text-forest-900">
+        <a href="#nb-keunggulan" class="nb-mobile-link py-1.5 hover:text-ember-600">CVP, USP &amp; Positioning</a>
+        <a href="#nb-kebutuhan" class="nb-mobile-link py-1.5 hover:text-ember-600">Pilih Kebutuhanmu (Customer Needs)</a>
+        <a href="#nb-menu" class="nb-mobile-link py-1.5 hover:text-ember-600">Menu &amp; STPD (Product)</a>
+        <a href="#nb-harga" class="nb-mobile-link py-1.5 hover:text-ember-600">Paket &amp; Kalkulator Harga (Price)</a>
+        <a href="#nb-area" class="nb-mobile-link py-1.5 hover:text-ember-600">Area Bandung &amp; Pickup (Place)</a>
+        <a href="#nb-promo" class="nb-mobile-link py-1.5 hover:text-ember-600">Promo &amp; Testimoni (Promotion)</a>
+        <a href="#nb-insights" class="nb-mobile-link py-1.5 hover:text-ember-600">Brand Insights &amp; Google Trends</a>
+        <a href="#nb-ceklis" class="nb-mobile-link py-1.5 text-ember-600">Matriks Ceklis Penilaian (Sidang)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION (Identitas Merek & Positioning) -->
+  <section id="nb-hero" class="relative overflow-hidden py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-forest-50 via-cream to-cream">
+    <!-- Decorative soft blur shapes -->
+    <div aria-hidden="true" class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-ember-400/15 blur-3xl"></div>
+    <div aria-hidden="true" class="pointer-events-none absolute bottom-0 -left-24 w-80 h-80 rounded-full bg-forest-700/10 blur-3xl"></div>
+
+    <div class="nb-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-forest-900/10 shadow-sm text-xs font-bold text-forest-900">
+          <span class="w-2 h-2 rounded-full bg-ember-500"></span>
+          <span>Katering Makanan Sehat Self-Heating • Bandung</span>
+        </div>
+
+        <h1 class="nb-font-display font-bold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight text-forest-950">
+          Makan Sehat Tetap <span class="text-ember-600">Hangat 5 Menit</span>, Tanpa Microwave.
+        </h1>
+
+        <!-- Explicit Positioning Statement Callout -->
+        <div class="rounded-2xl bg-white border-l-4 border-ember-500 p-4 sm:p-5 shadow-soft">
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-ember-600 mb-1.5">Positioning Statement • NutriBox Healthy Catering</p>
+          <p class="text-base sm:text-lg font-semibold text-forest-950 leading-relaxed">
+            “Satu-satunya katering sehat siap santap di Bandung dengan pemanas mandiri 5 menit—tinggi protein, kalori terukur, tanpa kompromi rasa.”
+          </p>
+        </div>
+
+        <!-- Pain-point reassuring micro-copy -->
+        <div class="flex flex-wrap gap-2.5 text-xs sm:text-sm font-medium text-forest-900">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-100/80 border border-forest-900/10">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16523e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Anti makanan dingin di kantor/kos
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-100/80 border border-forest-900/10">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16523e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Nggak perlu bingung hitung kalori
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-forest-100/80 border border-forest-900/10">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16523e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Tanpa antre cari microwave
+          </span>
+        </div>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#nb-menu" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-ember-500 hover:bg-ember-600 text-white font-bold text-sm sm:text-base shadow-card transition">
+            Lihat Menu &amp; Pesan
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#nb-kebutuhan" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-forest-50 text-forest-900 border border-forest-900/15 font-bold text-sm sm:text-base transition">
+            Pilih Kebutuhanmu Hari Ini
+          </a>
+        </div>
+
+        <!-- Key Numbers -->
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-forest-900/10 max-w-lg">
+          <div>
+            <p class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-900">5 mnt</p>
+            <p class="text-xs text-muted font-medium">Pemanas mandiri siap santap</p>
+          </div>
+          <div>
+            <p class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-900">34–48g</p>
+            <p class="text-xs text-muted font-medium">Protein terukur per porsi</p>
+          </div>
+          <div>
+            <p class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-900">6 Zona</p>
+            <p class="text-xs text-muted font-medium">Layanan Bandung + Pickup</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative rounded-[2rem] overflow-hidden shadow-float border-4 border-white bg-forest-100 aspect-[4/5] max-w-md mx-auto">
+          <img
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=85"
+            alt="Hidangan sehat NutriBox Bandung tinggi protein dalam mangkuk segar"
+            class="w-full h-full object-cover"
+            data-fallback-label="NutriBox Self-Heating Bowl"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/75 via-transparent to-forest-950/15"></div>
+
+          <!-- Floating Top Badge: Nutrition Macro -->
+          <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-forest-950 text-xs font-bold shadow-md">
+              <span class="w-2 h-2 rounded-full bg-forest-700"></span>
+              430 kkal • 42g Protein
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-ember-500 text-white text-xs font-bold shadow-md">
+              Self-Heating
+            </span>
+          </div>
+
+          <!-- Floating Bottom Card: Steam Heat Visual -->
+          <div class="absolute bottom-4 left-4 right-4 rounded-2xl bg-forest-950/85 backdrop-blur-md border border-white/15 p-4 text-white">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-ember-500/20 border border-ember-400/40 flex items-center justify-center shrink-0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffb88c" stroke-width="2" stroke-linecap="round">
+                    <path class="nb-steam-1" d="M8 10c0-2 1-3 1-5"/>
+                    <path class="nb-steam-2" d="M12 10c0-2 1-3 1-5"/>
+                    <path class="nb-steam-3" d="M16 10c0-2 1-3 1-5"/>
+                    <rect x="4" y="13" width="16" height="7" rx="2" fill="rgba(217,107,56,0.3)" stroke="#ffb88c"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-ember-100 uppercase tracking-wider">Pemanas Mandiri Aktif</p>
+                  <p class="text-sm font-bold">Tuang air biasa → Hangat 85°C dalam 5 menit</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CVP, USP & POSITIONING SECTION -->
+  <section id="nb-keunggulan" class="py-16 sm:py-20 bg-white border-y border-forest-900/10">
+    <div class="nb-container space-y-14">
+      <!-- Section Heading -->
+      <div class="max-w-3xl mx-auto text-center space-y-3">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider">
+          1. Identitas Merek • CVP &amp; USP
+        </span>
+        <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+          Mengapa NutriBox Berbeda dari Katering Biasa &amp; Fast Food?
+        </h2>
+        <p class="text-muted text-sm sm:text-base">
+          Di tengah ritme Bandung yang padat—mulai dari lembur di kantor Dago hingga jadwal kuliah dan gym—makanan sehat sering berakhir dingin atau ditinggalkan. Di sinilah <strong>3 pilar USP</strong> dan <strong>CVP</strong> kami bekerja menjawab positioning statement secara langsung.
+        </p>
+      </div>
+
+      <!-- 3 USP Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl bg-forest-50 border border-forest-900/10 p-6 space-y-3 hover:shadow-soft transition">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-forest-900 text-white flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6m0 0-3-3m3 3 3-3"/><path d="M5 12h14a2 2 0 0 1 2 2v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-3a2 2 0 0 1 2-2Z"/></svg>
+            </span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-ember-600 bg-ember-50 px-2.5 py-1 rounded-full">USP Pillar 01</span>
+          </div>
+          <h3 class="nb-font-display font-bold text-xl text-forest-950">Benefit</h3>
+          <p class="text-sm font-semibold text-forest-800">Hangat dalam 5 menit di mana saja</p>
+          <p class="text-sm text-muted leading-relaxed">
+            Bebas drama makanan dingin meski tanpa microwave atau kompor. Cukup tuang air suhu ruang ke kompartemen pemanas, uap panas otomatis menghangatkan lauk hingga suhu saji ideal.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-ember-50 border border-ember-500/20 p-6 space-y-3 hover:shadow-soft transition">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-ember-500 text-white flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-ember-600 bg-white px-2.5 py-1 rounded-full border border-ember-500/20">USP Pillar 02</span>
+          </div>
+          <h3 class="nb-font-display font-bold text-xl text-forest-950">Differentiation</h3>
+          <p class="text-sm font-semibold text-ember-600">Teknologi self-heating + menu lokal Bandung</p>
+          <p class="text-sm text-muted leading-relaxed">
+            Bukan dada ayam rebus hambar. Kami menggabungkan kemasan <em>self-heating food-grade</em> dengan cita rasa khas Sunda &amp; Bandung (Madu Dago, Gepuk Sunda, Sambal Matah, Pesmol Lembang) versi rendah minyak.
+          </p>
+        </article>
+
+        <article class="rounded-2xl bg-forest-50 border border-forest-900/10 p-6 space-y-3 hover:shadow-soft transition">
+          <div class="flex items-center justify-between">
+            <span class="w-11 h-11 rounded-xl bg-forest-800 text-white flex items-center justify-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </span>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-forest-800 bg-white px-2.5 py-1 rounded-full border border-forest-900/15">USP Pillar 03</span>
+          </div>
+          <h3 class="nb-font-display font-bold text-xl text-forest-950">Selling Power</h3>
+          <p class="text-sm font-semibold text-forest-800">Transparansi makro &amp; order cepat via WhatsApp</p>
+          <p class="text-sm text-muted leading-relaxed">
+            Setiap box mencantumkan kalori, protein, karbohidrat, dan lemak secara jujur. Checkout tanpa ribet bikin akun—cukup susun keranjang dan kirim format pesanan langsung ke WhatsApp.
+          </p>
+        </article>
+      </div>
+
+      <!-- How Self-Heating Works Mini Strip -->
+      <div class="rounded-3xl bg-forest-900 text-white p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="lg:max-w-xs space-y-1.5">
+            <p class="text-xs font-bold uppercase tracking-widest text-ember-400">Cara Kerja Kemasan</p>
+            <h3 class="nb-font-display font-bold text-2xl">3 Langkah Mudah Hangat Tanpa Listrik</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 flex-1">
+            <div class="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-ember-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+              <div>
+                <p class="font-bold text-sm">Letakkan Pad &amp; Tuang Air</p>
+                <p class="text-xs text-white/80 mt-0.5">Masukkan air mineral biasa ke batas garis wadah bawah.</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-ember-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+              <div>
+                <p class="font-bold text-sm">Tutup &amp; Tunggu 5 Menit</p>
+                <p class="text-xs text-white/80 mt-0.5">Reaksi uap aman menghangatkan makanan merata (±85°C).</p>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white/10 p-4 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-full bg-ember-500 text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+              <div>
+                <p class="font-bold text-sm">Buka &amp; Nikmati Hangat</p>
+                <p class="text-xs text-white/80 mt-0.5">Rasa segar seperti baru dimasak, makronutrisi tetap terjaga.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CVP Comparison Table -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-ember-600">Customer Value Proposition (CVP)</p>
+            <h3 class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-950 mt-1">Perbandingan Nilai NutriBox vs Alternatif</h3>
+          </div>
+          <p class="text-xs text-muted">*Estimasi perbandingan untuk simulasi studi pemasaran di area Bandung.</p>
+        </div>
+
+        <div class="nb-scroll-x rounded-3xl border border-forest-900/10 shadow-soft bg-white">
+          <table class="nb-table min-w-[680px] text-sm">
+            <thead>
+              <tr class="bg-forest-50 text-left border-b border-forest-900/10">
+                <th class="p-4 sm:p-5 font-bold text-forest-900 w-[26%]">Dimensi Nilai</th>
+                <th class="p-4 sm:p-5 font-extrabold text-white bg-forest-900 w-[28%]">
+                  <span class="inline-flex items-center gap-1.5">
+                    NutriBox Healthy Catering
+                    <span class="px-2 py-0.5 rounded-full bg-ember-500 text-[10px] uppercase tracking-wide">Pilihan Utama</span>
+                  </span>
+                </th>
+                <th class="p-4 sm:p-5 font-bold text-muted w-[23%]">Katering Sehat Biasa</th>
+                <th class="p-4 sm:p-5 font-bold text-muted w-[23%]">Fast Food</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-forest-900/10">
+              <tr>
+                <td class="p-4 sm:p-5 font-bold text-forest-950">Harga per Porsi</td>
+                <td class="p-4 sm:p-5 bg-forest-50/70 font-semibold text-forest-900">
+                  Rp36.000 – Rp45.000 <span class="block text-xs font-normal text-muted">Transparan + hemat via paket langganan</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">Rp38.000 – Rp60.000 <span class="block text-xs">Sering ada biaya tambahan wadah/ongkir</span></td>
+                <td class="p-4 sm:p-5 text-muted">Rp35.000 – Rp65.000 <span class="block text-xs">Murah di awal, mahal untuk kesehatan</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 sm:p-5 font-bold text-forest-950">Kecepatan &amp; Kepraktisan</td>
+                <td class="p-4 sm:p-5 bg-forest-50/70 font-semibold text-forest-900">
+                  Siap santap hangat dalam 5 menit <span class="block text-xs font-normal text-muted">Order cepat 1 klik via WhatsApp</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">Perlu pindah piring &amp; dipanaskan ulang <span class="block text-xs">10–15 menit bila antre microwave</span></td>
+                <td class="p-4 sm:p-5 text-muted">Cepat (5–15 menit) <span class="block text-xs">Tapi tinggi antre saat jam makan siang</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 sm:p-5 font-bold text-forest-950">Nutrisi &amp; Kalori</td>
+                <td class="p-4 sm:p-5 bg-forest-50/70 font-semibold text-forest-900">
+                  34–48g protein, 390–520 kkal terukur <span class="block text-xs font-normal text-muted">Label makro lengkap di menu &amp; box</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">Cukup sehat, namun makro jarang rinci <span class="block text-xs">Rentang porsi kurang konsisten</span></td>
+                <td class="p-4 sm:p-5 text-muted">Tinggi kalori (750–1.200 kkal) <span class="block text-xs">Natrium &amp; lemak jenuh tinggi</span></td>
+              </tr>
+              <tr>
+                <td class="p-4 sm:p-5 font-bold text-forest-950">Kenyamanan Tanpa Microwave</td>
+                <td class="p-4 sm:p-5 bg-forest-50/70 font-semibold text-forest-900">
+                  <span class="inline-flex items-center gap-1 text-forest-800">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    Ya — Self-Heating Mandiri
+                  </span>
+                  <span class="block text-xs font-normal text-muted">Aman di meja kerja, kampus, mobil, &amp; kos</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">
+                  <span class="text-red-600 font-semibold">✕ Tidak</span>
+                  <span class="block text-xs">Sering dimakan dingin jika tak ada microwave</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">
+                  <span class="text-amber-700 font-semibold">~ Hanya saat baru tiba</span>
+                  <span class="block text-xs">Cepat lembek/dingin bila tertunda makan</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="p-4 sm:p-5 font-bold text-forest-950">Cita Rasa Lokal Bandung</td>
+                <td class="p-4 sm:p-5 bg-forest-50/70 font-semibold text-forest-900">
+                  Adaptasi bumbu Sunda &amp; Nusantara <span class="block text-xs font-normal text-muted">Rendah minyak, tetap gurih autentik</span>
+                </td>
+                <td class="p-4 sm:p-5 text-muted">Cenderung monoton / barat <span class="block text-xs">Sering terasa hambar</span></td>
+                <td class="p-4 sm:p-5 text-muted">Gurih kuat tapi didominasi gorengan <span class="block text-xs">Tidak ideal untuk konsumsi harian</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Benang Merah ke Positioning -->
+        <div class="rounded-2xl bg-ember-50 border border-ember-500/20 px-5 py-4 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-ember-500 text-white font-bold text-xs shrink-0 w-fit">Benang Merah Strategi</span>
+          <p class="text-forest-950">
+            <strong>CVP</strong> menegaskan nilai lebih di kenyamanan hangat &amp; nutrisi terukur → <strong>USP</strong> menjelaskan mekanisme uniknya (<em>self-heating + rasa Bandung + transparansi makro</em>) → terangkum utuh dalam <strong>Positioning Statement</strong> di Hero.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CUSTOMER NEEDS INTERACTIVE SELECTOR -->
+  <section id="nb-kebutuhan" class="py-16 sm:py-20 bg-cream">
+    <div class="nb-container space-y-10">
+      <div class="max-w-3xl mx-auto text-center space-y-3">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-ember-100 text-ember-600 text-xs font-bold uppercase tracking-wider">
+          3. Penerapan Customer Needs (Fungsional • Emosional • Sosial)
+        </span>
+        <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+          Pilih Kebutuhanmu Hari Ini
+        </h2>
+        <p class="text-muted text-sm sm:text-base">
+          Klik situasi yang paling menggambarkan harimu. Sistem otomatis memetakan kebutuhan fungsional, emosional, maupun sosialmu dan merekomendasikan menu serta paket NutriBox terbaik.
+        </p>
+      </div>
+
+      <!-- 3 Interactive Need Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4" role="tablist" aria-label="Pilih kebutuhanmu hari ini">
+        <button type="button" data-need="lembur" class="nb-need-btn text-left rounded-2xl p-5 border-2 transition shadow-sm bg-white border-ember-500 ring-2 ring-ember-500/20">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-ember-100 text-ember-600 flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-ember-600">Fungsional + Emosional</span>
+          </div>
+          <h3 class="font-bold text-lg text-forest-950 leading-snug">Butuh cepat &amp; hangat saat lembur</h3>
+          <p class="text-xs text-muted mt-1.5">Solusi takut makanan dingin &amp; ribet antre microwave di kantor atau kos.</p>
+        </button>
+
+        <button type="button" data-need="protein" class="nb-need-btn text-left rounded-2xl p-5 border-2 transition shadow-sm bg-white border-forest-900/10 hover:border-forest-700/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-forest-800">Fungsional + Sosial</span>
+          </div>
+          <h3 class="font-bold text-lg text-forest-950 leading-snug">Jaga asupan protein &amp; kalori</h3>
+          <p class="text-xs text-muted mt-1.5">Solusi bingung hitung kalori harian &amp; tetap konsisten gaya hidup fit.</p>
+        </button>
+
+        <button type="button" data-need="travel" class="nb-need-btn text-left rounded-2xl p-5 border-2 transition shadow-sm bg-white border-forest-900/10 hover:border-forest-700/40">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-10 h-10 rounded-xl bg-forest-100 text-forest-900 flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-forest-800">Fungsional + Emosional + Sosial</span>
+          </div>
+          <h3 class="font-bold text-lg text-forest-950 leading-snug">Praktis dibawa bepergian</h3>
+          <p class="text-xs text-muted mt-1.5">Solusi tetap makan enak &amp; rapi saat rapat luar kota, kuliah, atau roadtrip.</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Recommendation Panel -->
+      <div id="nb-need-output" class="rounded-3xl bg-white border border-forest-900/10 shadow-card p-6 sm:p-8">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. STPD & 4P: SEGMENTATION, TARGETING & PRODUCT CATALOG -->
+  <section id="nb-menu" class="py-16 sm:py-20 bg-white border-t border-forest-900/10">
+    <div class="nb-container space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl space-y-2.5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider">
+            2. STPD &amp; 4P — Segmentasi, Targeting &amp; Product
+          </span>
+          <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+            Katalog Menu Self-Heating Bandung
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Filter menu berdasarkan segmen audiens. Setiap kartu menampilkan badge target pasar, rincian makro (protein &amp; kalori), porsi, dan kemasan pemanas mandiri.
+          </p>
+        </div>
+
+        <!-- Segment Filter Pills -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter segmen menu">
+          <button type="button" data-segment="all" class="nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-900 text-white">Semua Segmen</button>
+          <button type="button" data-segment="pekerja" class="nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-50 text-forest-900 border border-forest-900/15 hover:bg-forest-100">Pekerja / Mahasiswa Sibuk</button>
+          <button type="button" data-segment="fitness" class="nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-50 text-forest-900 border border-forest-900/15 hover:bg-forest-100">Fitness / Weight Mgmt</button>
+          <button type="button" data-segment="keluarga" class="nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-50 text-forest-900 border border-forest-900/15 hover:bg-forest-100">Keluarga</button>
+        </div>
+      </div>
+
+      <!-- STPD Rationale Banner -->
+      <div id="nb-stpd-rationale" class="rounded-2xl bg-forest-50 border border-forest-900/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Menu Cards Grid -->
+      <div id="nb-menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. PRICE: TRANSPARENT PRICING & PER-PORTION CALCULATOR -->
+  <section id="nb-harga" class="py-16 sm:py-20 bg-cream border-t border-forest-900/10">
+    <div class="nb-container space-y-12">
+      <div class="max-w-3xl mx-auto text-center space-y-3">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider">
+          4P: Price — Harga Transparan &amp; Paket Langganan
+        </span>
+        <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+          Makin Rutin, Makin Hemat per Porsi
+        </h2>
+        <p class="text-muted text-sm sm:text-base">
+          Semua harga sudah termasuk kemasan <em>self-heating food-grade</em> &amp; alat makan higienis. Harga tertera merupakan simulasi untuk tugas akademik.
+        </p>
+      </div>
+
+      <!-- Subscription Packages Grid -->
+      <div id="nb-package-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Interactive Per-Portion Value Calculator -->
+      <div class="rounded-3xl bg-forest-900 text-white p-6 sm:p-8 lg:p-10 shadow-float">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-ember-500/20 border border-ember-400/40 text-ember-100 text-xs font-bold uppercase tracking-wider">Kalkulator Nilai per Porsi</span>
+              <h3 class="nb-font-display font-bold text-2xl sm:text-3xl mt-2">Simulasikan Paket Langgananmu</h3>
+              <p class="text-sm text-white/75 mt-1">Atur jumlah box dan frekuensi makan untuk melihat harga per porsi, penghematan, serta proyeksi protein.</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex items-center justify-between text-sm mb-2">
+                  <label for="nb-calc-boxes" class="font-semibold text-white/90">Jumlah Box</label>
+                  <span id="nb-calc-boxes-label" class="font-extrabold text-ember-400">10 Box</span>
+                </div>
+                <input id="nb-calc-boxes" type="range" min="1" max="30" step="1" value="10" class="nb-range" />
+                <div class="flex justify-between text-[11px] text-white/60 mt-1">
+                  <span>1 box (Trial)</span>
+                  <span>10 box (Best Value)</span>
+                  <span>30 box (Full Bulan)</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="nb-calc-freq" class="block text-xs font-semibold text-white/80 mb-1.5">Frekuensi Makan / Hari</label>
+                  <select id="nb-calc-freq" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-sm font-semibold text-white focus:bg-forest-800">
+                    <option value="1" class="text-forest-950">1x sehari (Makan siang)</option>
+                    <option value="2" class="text-forest-950">2x sehari (Siang &amp; Malam)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="nb-calc-protein" class="block text-xs font-semibold text-white/80 mb-1.5">Target Protein / Box</label>
+                  <select id="nb-calc-protein" class="w-full rounded-xl bg-white/10 border border-white/20 px-3 py-2.5 text-sm font-semibold text-white focus:bg-forest-800">
+                    <option value="36" class="text-forest-950">36g (Seimbang)</option>
+                    <option value="42" selected class="text-forest-950">42g (Active / Kantor)</option>
+                    <option value="48" class="text-forest-950">48g (High-Protein Gym)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-white text-forest-950 p-6 space-y-5">
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-forest-900/10">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-muted">Tier Harga Otomatis</p>
+                  <p id="nb-calc-tier-name" class="nb-font-display font-bold text-xl text-forest-900">Paket 10 Hari Fokus</p>
+                </div>
+                <span id="nb-calc-discount-badge" class="px-3 py-1 rounded-full bg-ember-100 text-ember-600 text-xs font-extrabold">Hemat 14%</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="rounded-xl bg-forest-50 p-3.5">
+                  <p class="text-xs text-muted font-medium">Harga per Porsi</p>
+                  <p id="nb-calc-unit" class="nb-font-display font-bold text-2xl text-forest-900 mt-0.5">Rp38.500</p>
+                </div>
+                <div class="rounded-xl bg-ember-50 p-3.5">
+                  <p class="text-xs text-muted font-medium">Total Hemat vs Satuan</p>
+                  <p id="nb-calc-savings" class="nb-font-display font-bold text-2xl text-ember-600 mt-0.5">Rp65.000</p>
+                </div>
+                <div class="rounded-xl bg-forest-50 p-3.5">
+                  <p class="text-xs text-muted font-medium">Estimasi Durasi</p>
+                  <p id="nb-calc-days" class="font-extrabold text-lg text-forest-900 mt-0.5">10 Hari</p>
+                </div>
+                <div class="rounded-xl bg-forest-50 p-3.5">
+                  <p class="text-xs text-muted font-medium">Total Protein Terukur</p>
+                  <p id="nb-calc-total-protein" class="font-extrabold text-lg text-forest-900 mt-0.5">420 g</p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+                <div>
+                  <p class="text-xs text-muted">Total Estimasi Paket</p>
+                  <p id="nb-calc-total" class="nb-font-display font-bold text-2xl text-forest-950">Rp385.000</p>
+                </div>
+                <button type="button" id="nb-calc-add-btn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-ember-500 hover:bg-ember-600 text-white font-bold text-sm transition shadow-soft">
+                  + Tambah ke Keranjang
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PLACE: BANDUNG DELIVERY AREAS & PICKUP POINTS -->
+  <section id="nb-area" class="py-16 sm:py-20 bg-white border-t border-forest-900/10">
+    <div class="nb-container space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-2xl space-y-2.5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider">
+            4P: Place — Distribusi Area Bandung &amp; Pickup Poin
+          </span>
+          <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+            Cek Area Pengantaran &amp; Titik Pickup
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Pilihan area atau pickup poin di bawah otomatis tersinkronisasi dengan perhitungan ongkir dan format pesan WhatsApp di keranjang belanjamu.
+          </p>
+        </div>
+
+        <!-- Delivery / Pickup Toggle -->
+        <div class="inline-flex p-1 rounded-full bg-forest-50 border border-forest-900/10 self-start">
+          <button type="button" data-fulfillment="delivery" class="nb-fulfill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest-900 text-white transition">Kurir Bandung</button>
+          <button type="button" data-fulfillment="pickup" class="nb-fulfill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-forest-900 transition">Pickup Poin (Gratis)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Area / Pickup Cards -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="nb-area-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <div id="nb-pickup-list" class="hidden grid grid-cols-1 gap-3.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Active selection summary -->
+          <div id="nb-place-summary" class="rounded-2xl bg-forest-50 border border-forest-900/10 p-4 flex flex-wrap items-center justify-between gap-3 text-sm">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Official Google Maps Location Card -->
+          <div class="rounded-2xl bg-white border-2 border-forest-900/15 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-ember-100 text-ember-600 flex items-center justify-center shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div class="min-w-0">
+                <p class="text-[11px] font-extrabold uppercase tracking-wider text-ember-600">Titik Lokasi Resmi</p>
+                <p class="font-bold text-sm text-forest-950">Alamat NutriBox Healthy Catering (Google Maps)</p>
+                <a href="https://maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic" target="_blank" rel="noopener noreferrer" class="text-xs text-forest-800 underline decoration-forest-700/40 hover:text-ember-600 break-all">
+                  https://maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic
+                </a>
+              </div>
+            </div>
+            <a href="https://maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-forest-900 hover:bg-ember-500 text-white text-xs font-bold shrink-0 transition shadow-sm">
+              Buka Google Maps
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                <polyline points="15 3 21 3 21 9"/>
+                <line x1="10" y1="14" x2="21" y2="3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Schematic Bandung Coverage Map SVG -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-forest-50 border border-forest-900/10 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-ember-600">Peta Zona Skematis</p>
+                <p class="font-bold text-forest-950">Jangkauan Kota Bandung</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-forest-900/10 text-[11px] font-bold text-forest-800">2 Batch/Hari</span>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-forest-900/10 p-3">
+              <svg viewBox="0 0 400 290" class="w-full h-auto" role="img" aria-label="Peta skematis area pengantaran NutriBox di Kota Bandung">
+                <defs>
+                  <radialGradient id="nbZoneGlow" cx="50%" cy="46%" r="50%">
+                    <stop offset="0%" stop-color="#d96b38" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#0f3d2e" stop-opacity="0.03"/>
+                  </radialGradient>
+                </defs>
+                <!-- Background grid -->
+                <rect width="400" height="290" rx="14" fill="#f7faf8"/>
+                <g stroke="#dfe9e3" stroke-width="1">
+                  <line x1="0" y1="72" x2="400" y2="72"/><line x1="0" y1="145" x2="400" y2="145"/><line x1="0" y1="218" x2="400" y2="218"/>
+                  <line x1="100" y1="0" x2="100" y2="290"/><line x1="200" y1="0" x2="200" y2="290"/><line x1="300" y1="0" x2="300" y2="290"/>
+                </g>
+                <!-- Radius Rings -->
+                <circle cx="200" cy="130" r="115" fill="url(#nbZoneGlow)" stroke="#16523e" stroke-dasharray="5 5" stroke-opacity="0.25"/>
+                <circle cx="200" cy="130" r="68" fill="none" stroke="#d96b38" stroke-dasharray="4 4" stroke-opacity="0.35"/>
+                <!-- Simplified arterial curves -->
+                <path d="M40 160 Q140 140 200 130 T365 110" fill="none" stroke="#cfe0d6" stroke-width="6" stroke-linecap="round"/>
+                <path d="M195 25 Q185 110 200 130 T240 265" fill="none" stroke="#cfe0d6" stroke-width="5" stroke-linecap="round"/>
+
+                <!-- Zone Nodes -->
+                <g class="nb-map-node" data-map-area="cidadap" style="cursor:pointer">
+                  <circle cx="132" cy="60" r="9" fill="#16523e" stroke="#fff" stroke-width="2.5"/>
+                  <text x="132" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#17211d">Setiabudi</text>
+                </g>
+                <g class="nb-map-node" data-map-area="coblong" style="cursor:pointer">
+                  <circle cx="200" cy="82" r="11" fill="#d96b38" stroke="#fff" stroke-width="3"/>
+                  <text x="200" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#0f3d2e">Coblong / Dago (HQ)</text>
+                </g>
+                <g class="nb-map-node" data-map-area="sukajadi" style="cursor:pointer">
+                  <circle cx="110" cy="135" r="9" fill="#16523e" stroke="#fff" stroke-width="2.5"/>
+                  <text x="110" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#17211d">Sukajadi</text>
+                </g>
+                <g class="nb-map-node" data-map-area="bandung-wetan" style="cursor:pointer">
+                  <circle cx="206" cy="148" r="9" fill="#16523e" stroke="#fff" stroke-width="2.5"/>
+                  <text x="206" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#17211d">Bdg Wetan</text>
+                </g>
+                <g class="nb-map-node" data-map-area="arcamanik" style="cursor:pointer">
+                  <circle cx="312" cy="145" r="9" fill="#16523e" stroke="#fff" stroke-width="2.5"/>
+                  <text x="312" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="#17211d">Arcamanik</text>
+                </g>
+                <g class="nb-map-node" data-map-area="buah-batu" style="cursor:pointer">
+                  <circle cx="238" cy="226" r="9" fill="#16523e" stroke="#fff" stroke-width="2.5"/>
+                  <text x="238" y="250" text-anchor="middle" font-size="11" font-weight="700" fill="#17211d">Buah Batu</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="rounded-xl bg-white p-3 border border-forest-900/10">
+                <p class="font-bold text-forest-900">Batch Makan Siang</p>
+                <p class="text-muted mt-0.5">Kirim 10.30–12.00 WIB</p>
+              </div>
+              <div class="rounded-xl bg-white p-3 border border-forest-900/10">
+                <p class="font-bold text-forest-900">Batch Makan Malam</p>
+                <p class="text-muted mt-0.5">Kirim 16.30–18.00 WIB</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. PROMOTION: TRIAL PACK BANNER, TESTIMONIALS & WA CTA -->
+  <section id="nb-promo" class="py-16 sm:py-20 bg-cream border-t border-forest-900/10">
+    <div class="nb-container space-y-12">
+      <!-- Educational Promo Banner -->
+      <div class="rounded-[2rem] bg-gradient-to-br from-forest-950 via-forest-900 to-forest-800 text-white p-7 sm:p-10 lg:p-12 shadow-float relative overflow-hidden">
+        <div aria-hidden="true" class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-ember-500/25 blur-3xl"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ember-500 text-white text-xs font-extrabold uppercase tracking-wider">
+              4P: Promotion • Promo Edukatif Trial Pack
+            </span>
+            <h2 class="nb-font-display font-bold text-3xl sm:text-4xl leading-tight">
+              Coba Sensasi Hangat 5 Menit: Diskon 20% + Panduan Kalori Gratis
+            </h2>
+            <p class="text-white/85 text-sm sm:text-base max-w-2xl">
+              Belum pernah coba katering <em>self-heating</em>? Pesan <strong>Trial Pack Pertama</strong> dengan kode <strong class="text-ember-100">COBAHANGAT</strong>, dapatkan gratis <em>extra heating pad</em> serta mini e-guide cara membaca label protein &amp; kalori harian.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" data-action="claim-trial" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-ember-500 hover:bg-ember-600 text-white font-bold text-sm shadow-lg transition">
+                Klaim Trial Pack &amp; Pakai Kode
+              </button>
+              <a href="https://wa.me/6281234567890?text=Halo%20NutriBox%20Bandung%2C%20saya%20ingin%20tanya%20promo%20Trial%20Pack%20COBAHANGAT%20dan%20rekomendasi%20menu%20sesuai%20target%20kalori%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-sm transition">
+                Konsultasi Cepat via WhatsApp
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-3 text-center">
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+              <p class="nb-font-display font-bold text-3xl text-ember-400">4.9/5</p>
+              <p class="text-xs text-white/80 mt-1">Rating Pelanggan*</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4">
+              <p class="nb-font-display font-bold text-3xl text-white">2.400+</p>
+              <p class="text-xs text-white/80 mt-1">Box Hangat Terkirim*</p>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-4 col-span-2">
+              <p class="nb-font-display font-bold text-2xl text-white">92% Repeat Order</p>
+              <p class="text-xs text-white/80 mt-0.5">Pelanggan pekerja &amp; member gym Bandung*</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials (Social Proof) -->
+      <div class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-widest text-ember-600">Social Proof</p>
+            <h3 class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-950 mt-0.5">Cerita Pelanggan di Bandung</h3>
+          </div>
+          <p class="text-xs text-muted">*Testimoni &amp; angka metrik adalah simulasi tugas kuliah.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="rounded-2xl bg-white border border-forest-900/10 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-amber-500 text-sm tracking-wider" aria-label="5 dari 5 bintang">★★★★★</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold">Pekerja Dago</span>
+            </div>
+            <p class="text-sm text-forest-950 leading-relaxed">
+              “Di kantor nggak ada microwave, biasanya makan sehat selalu dingin. Pakai NutriBox tinggal tuang air minum, 5 menit langsung ngebul hangat pas lembur!”
+            </p>
+            <div class="pt-2 border-t border-forest-900/10">
+              <p class="font-bold text-sm text-forest-900">Dinda Pramesti</p>
+              <p class="text-xs text-muted">UI Designer • Coblong, Bandung</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-forest-900/10 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-amber-500 text-sm tracking-wider" aria-label="5 dari 5 bintang">★★★★★</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-ember-100 text-ember-600 text-[11px] font-bold">Fitness / Gym</span>
+            </div>
+            <p class="text-sm text-forest-950 leading-relaxed">
+              “Paling suka karena gramasi protein &amp; kalori jelas banget. Sapi Gepuk Sunda-nya bikin diet nggak terasa nyiksa dan rasanya tetap lokal!”
+            </p>
+            <div class="pt-2 border-t border-forest-900/10">
+              <p class="font-bold text-sm text-forest-900">Rizky Pratama</p>
+              <p class="text-xs text-muted">Member Gym • Sukajadi, Bandung</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-white border border-forest-900/10 p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-amber-500 text-sm tracking-wider" aria-label="5 dari 5 bintang">★★★★★</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Keluarga</span>
+            </div>
+            <p class="text-sm text-forest-950 leading-relaxed">
+              “Anak-anak cocok sama rasa ayam madu &amp; pesmol-nya. Praktis banget dibawa saat weekend ke Lembang tanpa harus jajan fast food terus.”
+            </p>
+            <div class="pt-2 border-t border-forest-900/10">
+              <p class="font-bold text-sm text-forest-900">Rani Kurniasih</p>
+              <p class="text-xs text-muted">Ibu Rumah Tangga • Buah Batu, Bandung</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. BRAND INSIGHTS & GOOGLE TRENDS EVALUATION -->
+  <section id="nb-insights" class="py-16 sm:py-20 bg-white border-t border-forest-900/10">
+    <div class="nb-container space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="max-w-3xl space-y-2.5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold uppercase tracking-wider">
+            4. Evaluasi Merek • Brand Insights &amp; Google Trends
+          </span>
+          <h2 class="nb-font-display font-bold text-3xl sm:text-4xl text-forest-950">
+            Analisis Minat Pencarian &amp; Evaluasi Merek
+          </h2>
+          <p class="text-muted text-sm sm:text-base">
+            Membandingkan tren musiman kata kunci kategori untuk membaca peluang <em>brand awareness</em>, celah edukasi <em>self-heating</em>, serta penyesuaian konten SEO website NutriBox.
+          </p>
+        </div>
+      </div>
+
+      <!-- Academic Data Disclaimer -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-300/80 px-5 py-4 flex items-start gap-3 text-sm text-amber-950">
+        <svg class="shrink-0 mt-0.5 text-amber-700" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div>
+          <p class="font-bold">Disclaimer Data Google Trends (Simulasi Akademik)</p>
+          <p class="text-xs sm:text-sm text-amber-900/90 mt-0.5">
+            Grafik, breakdown regional, dan query di bawah merupakan <strong>ilustrasi / snapshot simulasi untuk tugas kuliah</strong>. Anda dapat langsung menggantinya dengan file ekspor <strong>CSV asli dari Google Trends</strong> menggunakan tombol <em>“Import CSV Asli”</em> di bawah, atau melampirkan screenshot Google Trends aktual pada laporan/slide.
+          </p>
+        </div>
+      </div>
+
+      <!-- Trends Dashboard Card -->
+      <div class="rounded-3xl bg-cream border border-forest-900/10 p-5 sm:p-7 shadow-soft space-y-6">
+        <!-- Controls Toolbar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-forest-900/10">
+          <!-- Chart Mode Switcher -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-chart-mode="monthly" class="nb-chart-mode px-4 py-2 rounded-full text-xs font-bold bg-forest-900 text-white transition">Tren Musiman 12 Bulan (Line)</button>
+            <button type="button" data-chart-mode="quarterly" class="nb-chart-mode px-4 py-2 rounded-full text-xs font-bold bg-white border border-forest-900/15 text-forest-900 hover:bg-forest-50 transition">Rata-rata Kuartal Q1–Q4 (Bar)</button>
+          </div>
+
+          <!-- Optional Real CSV Import -->
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="nb-csv-input" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white hover:bg-forest-50 border border-forest-900/15 text-forest-900 text-xs font-bold transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Import CSV Google Trends Asli
+            </label>
+            <input id="nb-csv-input" type="file" accept=".csv,text/csv" class="hidden" />
+            <button type="button" id="nb-csv-reset" class="hidden px-3 py-2 rounded-full text-xs font-bold text-ember-600 hover:bg-ember-50 transition">Reset Simulasi</button>
+          </div>
+        </div>
+
+        <!-- Keyword Toggles -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-kw-index="0" class="nb-kw-toggle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-forest-900/20 text-forest-950 shadow-sm transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest-900"></span>
+              "healthy catering Bandung"
+            </button>
+            <button type="button" data-kw-index="1" class="nb-kw-toggle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-forest-900/20 text-forest-950 shadow-sm transition">
+              <span class="w-2.5 h-2.5 rounded-full bg-ember-500"></span>
+              "meal prep"
+            </button>
+            <button type="button" data-kw-index="2" class="nb-kw-toggle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white border border-forest-900/20 text-forest-950 shadow-sm transition">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:#2d8a68;"></span>
+              "self heating food"
+            </button>
+          </div>
+          <span id="nb-chart-source-label" class="text-[11px] font-semibold text-muted">Sumber: Snapshot Simulasi Musiman (Skala 0–100)</span>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="rounded-2xl bg-white border border-forest-900/10 p-4 sm:p-5">
+          <div class="relative w-full h-[300px] sm:h-[360px]">
+            <canvas id="nb-trends-chart" aria-label="Grafik perbandingan tren kata kunci Google Trends untuk NutriBox"></canvas>
+          </div>
+          <p class="text-[11px] text-muted mt-3">
+            *Catatan musiman: Puncak minat <em>healthy catering Bandung</em> &amp; <em>meal prep</em> cenderung naik saat <strong>Januari</strong> (resolusi tahun baru), <strong>Mei–Jun</strong> (pasca-Lebaran/cuti), dan <strong>Agt–Sep</strong> (back-to-campus Bandung).
+          </p>
+        </div>
+
+        <!-- Regional Breakdown & Related Queries -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Regional Breakdown -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-forest-900/10 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-base sm:text-lg text-forest-950">Breakdown Regional (Indeks Minat*)</h3>
+              <span class="text-xs font-semibold text-muted">Indonesia • Simulasi</span>
+            </div>
+            <div class="space-y-3.5 text-sm">
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">1. Jawa Barat <span class="text-xs font-normal text-ember-600">(Fokus Utama: Kota Bandung)</span></span>
+                  <span class="text-forest-900">100</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-forest-900" style="width:100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">2. DKI Jakarta</span>
+                  <span class="text-forest-900">84</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-forest-700" style="width:84%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">3. DI Yogyakarta</span>
+                  <span class="text-forest-900">68</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-forest-700" style="width:68%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">4. Jawa Timur (Surabaya &amp; Malang)</span>
+                  <span class="text-forest-900">61</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-ember-400" style="width:61%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">5. Bali</span>
+                  <span class="text-forest-900">54</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-ember-400" style="width:54%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-semibold">
+                  <span class="text-forest-950">6. Jawa Tengah (Semarang)</span>
+                  <span class="text-forest-900">43</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-50 overflow-hidden"><div class="h-full rounded-full bg-forest-700/60" style="width:43%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Related Queries -->
+          <div class="lg:col-span-5 rounded-2xl bg-white border border-forest-900/10 p-5 sm:p-6 space-y-4">
+            <h3 class="font-bold text-base sm:text-lg text-forest-950">Query Terkait (Top &amp; Rising*)</h3>
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2 py-2 border-b border-forest-900/10">
+                <span class="font-medium text-forest-950">katering diet tinggi protein bandung</span>
+                <span class="px-2 py-0.5 rounded-full bg-ember-100 text-ember-600 text-[11px] font-bold shrink-0">Breakout</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-2 border-b border-forest-900/10">
+                <span class="font-medium text-forest-950">makanan sehat tanpa microwave</span>
+                <span class="px-2 py-0.5 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold shrink-0">+180%</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-2 border-b border-forest-900/10">
+                <span class="font-medium text-forest-950">meal prep pekerja kantoran dago</span>
+                <span class="px-2 py-0.5 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold shrink-0">+145%</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-2 border-b border-forest-900/10">
+                <span class="font-medium text-forest-950">self heating bento indonesia</span>
+                <span class="px-2 py-0.5 rounded-full bg-ember-100 text-ember-600 text-[11px] font-bold shrink-0">+210%</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 py-2">
+                <span class="font-medium text-forest-950">harga katering sehat bulanan bandung</span>
+                <span class="px-2 py-0.5 rounded-full bg-forest-50 text-muted text-[11px] font-bold shrink-0">Top • 92</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Evaluation Conclusion Box -->
+        <div class="rounded-2xl bg-forest-900 text-white p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="nb-font-display font-bold text-xl sm:text-2xl">Kesimpulan Evaluasi Merek NutriBox</h3>
+            <span class="px-3 py-1 rounded-full bg-ember-500 text-white text-xs font-bold">Actionable Insights</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="rounded-xl bg-white/10 p-4 space-y-1.5">
+              <p class="font-bold text-ember-400 text-xs uppercase tracking-wider">1. Peluang Awareness</p>
+              <p class="font-semibold text-white">Momentum musiman sangat jelas</p>
+              <p class="text-white/80 text-xs leading-relaxed">
+                Lonjakan pencarian kategori di Januari, pasca-Lebaran, dan awal semester kuliah Bandung (Agt–Sep) menjadi jendela emas untuk kampanye <em>Trial Pack</em> &amp; promo paket 5–10 hari.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-4 space-y-1.5">
+              <p class="font-bold text-ember-400 text-xs uppercase tracking-wider">2. Celah Edukasi Self-Heating</p>
+              <p class="font-semibold text-white">Volume masih rendah, tapi tumbuh cepat</p>
+              <p class="text-white/80 text-xs leading-relaxed">
+                Keyword <em>“self heating food”</em> memiliki kurva lebih rendah dibanding <em>“meal prep”</em>, artinya konsumen belum sepenuhnya paham cara kerjanya—perlu konten edukasi 3 langkah &amp; jaminan keamanan pangan.
+              </p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-4 space-y-1.5">
+              <p class="font-bold text-ember-400 text-xs uppercase tracking-wider">3. Rekomendasi Keyword &amp; Konten</p>
+              <p class="font-semibold text-white">Jembatani pencarian ke USP NutriBox</p>
+              <p class="text-white/80 text-xs leading-relaxed">
+                Optimasi artikel &amp; H2 website untuk <em>“katering sehat Bandung tinggi protein”</em> dan <em>“meal prep tanpa microwave”</em>, lalu arahkan trafik langsung ke quiz kebutuhan &amp; checkout WhatsApp.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. MATRIKS CEKLIS PENILAIAN (PANDUAN SIDANG / PRESENTASI) -->
+  <section id="nb-ceklis" class="py-14 sm:py-16 bg-forest-50 border-t border-forest-900/10">
+    <div class="nb-container space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-forest-900/15 text-forest-900 text-xs font-bold uppercase tracking-wider">
+            Mode Presentasi / Akademik
+          </span>
+          <h2 class="nb-font-display font-bold text-2xl sm:text-3xl text-forest-950 mt-2">
+            Matriks Ceklis Penilaian (Panduan Sidang)
+          </h2>
+          <p class="text-xs sm:text-sm text-muted mt-1">Klik tombol “Lihat Bukti” untuk melompat langsung ke bagian website yang mendemonstrasikan konsep tersebut.</p>
+        </div>
+        <button type="button" id="nb-toggle-matrix" class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-forest-900/15 text-forest-900 text-xs font-bold hover:bg-forest-100 transition">
+          Sembunyikan Tabel
+        </button>
+      </div>
+
+      <div id="nb-matrix-body" class="nb-scroll-x rounded-3xl bg-white border border-forest-900/10 shadow-soft">
+        <table class="nb-table min-w-[700px] text-sm">
+          <thead>
+            <tr class="bg-forest-900 text-white text-left">
+              <th class="p-4 font-bold w-[20%]">Kriteria Penilaian</th>
+              <th class="p-4 font-bold w-[36%]">Bukti Nyata di Website</th>
+              <th class="p-4 font-bold w-[28%]">Catatan untuk Slide / Laporan</th>
+              <th class="p-4 font-bold text-right w-[16%]">Aksi Demo</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-forest-900/10">
+            <tr>
+              <td class="p-4 font-bold text-forest-950">STPD &amp; 4P</td>
+              <td class="p-4 text-muted">Filter segmen/target + kartu menu (<strong>Product</strong>), harga &amp; kalkulator paket (<strong>Price</strong>), area Bandung &amp; pickup (<strong>Place</strong>), CTA WA &amp; promo (<strong>Promotion</strong>).</td>
+              <td class="p-4 text-muted">Jelaskan alasan targeting &amp; positioning per segmen (pekerja, fitness, keluarga).</td>
+              <td class="p-4 text-right">
+                <button type="button" data-jump="#nb-menu" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest-50 hover:bg-ember-500 hover:text-white text-forest-900 text-xs font-bold transition">Lihat Bukti →</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-forest-950">Customer Needs</td>
+              <td class="p-4 text-muted">Need selector interaktif (Fungsional, Emosional, Sosial) + mikro-copy mengatasi makanan dingin, hitung kalori, dan antre microwave.</td>
+              <td class="p-4 text-muted">Hubungkan latent/functional needs ke rekomendasi menu &amp; fitur checkout WA.</td>
+              <td class="p-4 text-right">
+                <button type="button" data-jump="#nb-kebutuhan" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest-50 hover:bg-ember-500 hover:text-white text-forest-900 text-xs font-bold transition">Lihat Bukti →</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-forest-950">CVP, USP &amp; Positioning</td>
+              <td class="p-4 text-muted">Positioning statement eksplisit di Hero + 3 kartu USP (Benefit, Differentiation, Selling Power) + tabel CVP vs kompetitor.</td>
+              <td class="p-4 text-muted">Tunjukkan benang merahnya ke positioning statement utama NutriBox.</td>
+              <td class="p-4 text-right">
+                <button type="button" data-jump="#nb-keunggulan" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest-50 hover:bg-ember-500 hover:text-white text-forest-900 text-xs font-bold transition">Lihat Bukti →</button>
+              </td>
+            </tr>
+            <tr>
+              <td class="p-4 font-bold text-forest-950">Google Trends</td>
+              <td class="p-4 text-muted">Grafik Chart.js perbandingan 3 kata kunci + breakdown regional + query terkait + evaluasi merek &amp; disclaimer data.</td>
+              <td class="p-4 text-muted">Lampirkan screenshot Google Trends asli (atau upload CSV langsung lewat fitur Import).</td>
+              <td class="p-4 text-right">
+                <button type="button" data-jump="#nb-insights" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest-50 hover:bg-ember-500 hover:text-white text-forest-900 text-xs font-bold transition">Lihat Bukti →</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. FOOTER & DISCLAIMER -->
+  <footer class="bg-forest-950 text-white py-12">
+    <div class="nb-container space-y-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-ember-500 text-white flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c1.5 2 1.5 3.5 0 5"/><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/><path d="M3 11h18"/></svg>
+            </span>
+            <span class="nb-font-display font-bold text-xl">NutriBox Healthy Catering</span>
+          </div>
+          <p class="text-sm text-white/75 leading-relaxed max-w-sm">
+            Satu-satunya katering sehat siap santap di Bandung dengan pemanas mandiri 5 menit—tinggi protein, kalori terukur, tanpa kompromi rasa.
+          </p>
+        </div>
+        <div class="md:col-span-4 space-y-2.5 text-sm">
+          <p class="font-bold text-white">Navigasi Cepat</p>
+          <div class="grid grid-cols-2 gap-1.5 text-white/75">
+            <a href="#nb-keunggulan" class="hover:text-white">CVP &amp; USP</a>
+            <a href="#nb-harga" class="hover:text-white">Paket &amp; Harga</a>
+            <a href="#nb-kebutuhan" class="hover:text-white">Cek Kebutuhan</a>
+            <a href="#nb-area" class="hover:text-white">Area Bandung</a>
+            <a href="#nb-menu" class="hover:text-white">Katalog Menu</a>
+            <a href="#nb-insights" class="hover:text-white">Brand Insights</a>
+          </div>
+        </div>
+        <div class="md:col-span-3 space-y-2.5 text-sm">
+          <p class="font-bold text-white">Lokasi &amp; Kontak</p>
+          <a href="https://maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic" target="_blank" rel="noopener noreferrer" class="block text-white/80 hover:text-ember-100 underline decoration-white/30 underline-offset-2 leading-relaxed">
+            Buka Alamat di Google Maps →
+            <span class="block text-[11px] text-white/55 no-underline break-all mt-0.5">maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic</span>
+          </a>
+          <a href="https://wa.me/6281234567890?text=Halo%20NutriBox%20Bandung%2C%20saya%20mau%20pesan%20katering%20sehat." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ember-400 hover:text-ember-100 font-semibold">
+            WhatsApp: +62 812-3456-7890 →
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-xs text-white/70 leading-relaxed">
+        <strong class="text-white/90">Disclaimer Akademik:</strong> Seluruh harga, nilai kalori/nutrisi, estimasi ongkos kirim, testimoni, nomor WhatsApp, serta data grafik/regional Google Trends pada halaman ini merupakan <strong>data simulasi</strong> untuk keperluan tugas akademik &amp; demonstrasi konsep Manajemen Pemasaran (STPD, 4P, Customer Needs, CVP, USP, Positioning, dan Evaluasi Merek).
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-white/55">
+        <p>© 2026 NutriBox Healthy Catering Bandung — Demo WordPress Embed (<code>.nutribox-wp</code>).</p>
+        <p>Foto makanan bersumber dari Unsplash.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CART BUTTON (Mobile Friendly) -->
+  <button type="button" data-action="open-cart" aria-label="Buka keranjang belanja" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 pl-4 pr-3 py-3 rounded-full bg-forest-900 hover:bg-forest-800 text-white shadow-float border border-white/15 transition">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span id="nb-fab-total" class="text-xs sm:text-sm font-bold">Rp0</span>
+    <span id="nb-fab-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-ember-500 text-white text-xs font-extrabold">0</span>
+  </button>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="nb-cart-backdrop" class="nb-drawer-backdrop fixed inset-0 z-50 bg-forest-950/60 backdrop-blur-sm" aria-hidden="true">
+    <aside id="nb-cart-panel" role="dialog" aria-modal="true" aria-labelledby="nb-cart-title" class="nb-drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-cream text-forest-950 shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-white border-b border-forest-900/10 flex items-center justify-between">
+        <div>
+          <h3 id="nb-cart-title" class="nb-font-display font-bold text-xl text-forest-950">Keranjang NutriBox</h3>
+          <p class="text-xs text-muted">Ringkasan nutrisi &amp; checkout cepat via WhatsApp</p>
+        </div>
+        <button type="button" data-action="close-cart" aria-label="Tutup keranjang" class="w-9 h-9 rounded-full bg-forest-50 hover:bg-forest-100 text-forest-900 flex items-center justify-center text-xl leading-none transition">×</button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <!-- Items list -->
+        <div id="nb-cart-items" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Nutrition Summary Badge -->
+        <div id="nb-cart-macros" class="hidden rounded-2xl bg-forest-50 border border-forest-900/10 p-3.5 flex items-center justify-between text-xs">
+          <div>
+            <p class="font-bold text-forest-900">Estimasi Total Nutrisi di Keranjang</p>
+            <p class="text-muted">Berdasarkan rata-rata makro menu pilihan</p>
+          </div>
+          <div class="text-right font-extrabold text-forest-900">
+            <span id="nb-cart-kcal">0 kkal</span> • <span id="nb-cart-prot" class="text-ember-600">0g P</span>
+          </div>
+        </div>
+
+        <!-- Fulfillment sync -->
+        <div class="rounded-2xl bg-white border border-forest-900/10 p-4 space-y-3">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-forest-900">Pengiriman / Pickup (Bandung)</p>
+          <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+            <button type="button" data-drawer-fulfill="delivery" class="nb-drawer-fulfill py-2 rounded-xl border transition bg-forest-900 text-white border-forest-900">Kurir Bandung</button>
+            <button type="button" data-drawer-fulfill="pickup" class="nb-drawer-fulfill py-2 rounded-xl border transition bg-white text-forest-900 border-forest-900/15">Pickup (Gratis)</button>
+          </div>
+          <select id="nb-cart-location" class="w-full rounded-xl bg-forest-50 border border-forest-900/15 px-3 py-2 text-xs font-semibold text-forest-950">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- Promo Code -->
+        <div class="rounded-2xl bg-white border border-forest-900/10 p-4 space-y-2.5">
+          <label for="nb-promo-input" class="block text-xs font-extrabold uppercase tracking-wider text-forest-900">Kode Promo</label>
+          <div class="flex gap-2">
+            <input id="nb-promo-input" type="text" placeholder="Ketik: COBAHANGAT" class="flex-1 rounded-xl bg-forest-50 border border-forest-900/15 px-3 py-2 text-xs font-semibold uppercase" />
+            <button type="button" id="nb-promo-apply" class="px-4 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">Pakai</button>
+          </div>
+          <p id="nb-promo-msg" class="text-[11px] text-muted">Diskon 20% (maks. Rp25.000) dengan kode <strong>COBAHANGAT</strong>.</p>
+        </div>
+
+        <!-- Customer Name / Notes -->
+        <div class="rounded-2xl bg-white border border-forest-900/10 p-4 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-forest-900">Detail Pemesan (Opsional)</p>
+          <input id="nb-buyer-name" type="text" placeholder="Nama lengkap Anda" class="w-full rounded-xl bg-forest-50 border border-forest-900/15 px-3 py-2 text-xs" />
+          <input id="nb-buyer-note" type="text" placeholder="Catatan (mis. Batch makan siang / tidak pedas)" class="w-full rounded-xl bg-forest-50 border border-forest-900/15 px-3 py-2 text-xs" />
+        </div>
+
+        <!-- WA Message Preview -->
+        <details class="rounded-2xl bg-white border border-forest-900/10 p-3.5 text-xs">
+          <summary class="cursor-pointer font-bold text-forest-900">Lihat Format Pesan WhatsApp</summary>
+          <pre id="nb-wa-preview" class="mt-2.5 whitespace-pre-wrap font-mono text-[11px] leading-relaxed bg-forest-50 p-3 rounded-xl text-forest-950 max-h-40 overflow-y-auto"></pre>
+        </details>
+      </div>
+
+      <!-- Drawer Footer Totals & Checkout -->
+      <div class="px-5 py-4 bg-white border-t border-forest-900/10 space-y-3">
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <div class="flex justify-between text-muted"><span>Subtotal</span><span id="nb-sum-subtotal" class="font-semibold text-forest-950">Rp0</span></div>
+          <div id="nb-sum-disc-row" class="hidden flex justify-between text-ember-600"><span>Diskon Promo (COBAHANGAT)</span><span id="nb-sum-discount" class="font-bold">-Rp0</span></div>
+          <div class="flex justify-between text-muted"><span>Ongkos Kirim</span><span id="nb-sum-shipping" class="font-semibold text-forest-950">Rp0</span></div>
+          <div class="flex justify-between text-base font-extrabold text-forest-950 pt-2 border-t border-forest-900/10"><span>Total Bayar</span><span id="nb-sum-total">Rp0</span></div>
+        </div>
+        <div class="grid grid-cols-1 gap-2">
+          <a id="nb-wa-checkout" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-full bg-ember-500 hover:bg-ember-600 text-white font-bold text-sm shadow-soft transition">
+            Checkout via WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <button type="button" id="nb-copy-wa" class="w-full py-2 rounded-full bg-forest-50 hover:bg-forest-100 text-forest-900 font-bold text-xs transition">
+            Salin Format Pesan WhatsApp
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="nb-toast" role="status" aria-live="polite" class="nb-toast fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-forest-950 text-white text-xs sm:text-sm font-semibold shadow-float border border-white/10 max-w-[90vw] text-center">
+    Ditambahkan ke keranjang
+  </div>
+
+</div>
+
+<!-- Scoped Application Script (IIFE - Zero Global Pollution) -->
+<script>
+(function () {
+  var root = document.getElementById('nb-root');
+  if (!root) return;
+
+  var WA_PHONE = '6281234567890'; // Nomor WhatsApp simulasi
+
+  // ---------- DATA CATALOG ----------
+  var MENUS = [
+    {
+      id: 'ayam-madu-dago',
+      name: 'Ayam Bakar Madu Dago & Nasi Merah',
+      segment: 'pekerja',
+      segmentLabel: 'Pekerja / Mahasiswa Sibuk',
+      badgeClass: 'bg-forest-900 text-white',
+      price: 42000,
+      calories: 440,
+      protein: 38,
+      carbs: 46,
+      fat: 11,
+      portion: '380g',
+      desc: 'Dada ayam panggang bumbu madu khas Bandung, nasi merah pulen, tumis buncis bawang putih, dan sambal terasi rendah minyak.',
+      img: 'https://images.unsplash.com/photo-1762631383846-6bead15b9796?auto=format&fit=crop&w=800&q=80',
+      needs: ['lembur', 'travel']
+    },
+    {
+      id: 'sapi-gepuk-sunda',
+      name: 'Sapi Gepuk Sunda High-Protein Bowl',
+      segment: 'fitness',
+      segmentLabel: 'Fitness / Weight Mgmt',
+      badgeClass: 'bg-ember-500 text-white',
+      price: 48000,
+      calories: 465,
+      protein: 46,
+      carbs: 38,
+      fat: 13,
+      portion: '400g',
+      desc: 'Has dalam sapi empuk bumbu gepuk rempah Sunda tanpa santan berlebih, ubi kukus Lembang, dan edamame segar.',
+      img: 'https://images.unsplash.com/photo-1732187582879-3ca83139c1b8?auto=format&fit=crop&w=800&q=80',
+      needs: ['protein', 'lembur']
+    },
+    {
+      id: 'dori-sambal-matah',
+      name: 'Salmon / Dori Sambal Matah & Quinoa',
+      segment: 'fitness',
+      segmentLabel: 'Fitness / Weight Mgmt',
+      badgeClass: 'bg-ember-500 text-white',
+      price: 46000,
+      calories: 410,
+      protein: 41,
+      carbs: 34,
+      fat: 12,
+      portion: '360g',
+      desc: 'Fillet ikan panggang tinggi omega-3 dengan sambal matah sereh segar, quinoa mix, alpukat, dan wortel kukus.',
+      img: 'https://images.unsplash.com/photo-1561662702-2f299776c2f4?auto=format&fit=crop&w=800&q=80',
+      needs: ['protein']
+    },
+    {
+      id: 'tahu-tempe-ayam',
+      name: 'Tahu Tempe Kecap & Dada Ayam Panggang',
+      segment: 'pekerja',
+      segmentLabel: 'Pekerja / Mahasiswa Sibuk',
+      badgeClass: 'bg-forest-900 text-white',
+      price: 38000,
+      calories: 420,
+      protein: 35,
+      carbs: 48,
+      fat: 10,
+      portion: '390g',
+      desc: 'Pilihan ramah kantong untuk harian kampus & kantor: protein hewani + nabati lengkap dalam box self-heating praktis.',
+      img: 'https://images.unsplash.com/photo-1764674963000-0d113663bc0d?auto=format&fit=crop&w=800&q=80',
+      needs: ['lembur', 'travel']
+    },
+    {
+      id: 'chicken-fiesta-bowl',
+      name: 'Grilled Chicken Corn & Avocado Box',
+      segment: 'keluarga',
+      segmentLabel: 'Keluarga',
+      badgeClass: 'bg-amber-600 text-white',
+      price: 44000,
+      calories: 450,
+      protein: 36,
+      carbs: 44,
+      fat: 14,
+      portion: '400g',
+      desc: 'Rasa mild yang disukai anak & dewasa: ayam panggang herb, jagung manis rebus, nasi pulen, dan saus wijen ringan.',
+      img: 'https://images.unsplash.com/photo-1762631383378-115f2d4cbe07?auto=format&fit=crop&w=800&q=80',
+      needs: ['travel']
+    },
+    {
+      id: 'pesmol-lembang-keluarga',
+      name: 'Pesmol Ikan Lembang & Kentang Kukus',
+      segment: 'keluarga',
+      segmentLabel: 'Keluarga',
+      badgeClass: 'bg-amber-600 text-white',
+      price: 43000,
+      calories: 430,
+      protein: 34,
+      carbs: 42,
+      fat: 12,
+      portion: '390g',
+      desc: 'Kuah kuning rempah kunyit khas Sunda yang hangat menenangkan, dipadukan kentang baby kukus dan sayuran organik Lembang.',
+      img: 'https://images.unsplash.com/photo-1635928091151-5a5078738b55?auto=format&fit=crop&w=800&q=80',
+      needs: ['lembur', 'protein']
+    }
+  ];
+
+  var PACKAGES = [
+    {
+      id: 'pkg-trial',
+      name: 'Trial Pack (1 Box)',
+      boxes: 1,
+      price: 45000,
+      normalUnit: 45000,
+      discountLabel: 'Kode COBAHANGAT -20%',
+      badge: 'Pemula',
+      popular: false,
+      desc: '1 box self-heating pilihan + panduan kalori 3 hari + ekstra heating pad.',
+      calories: 430,
+      protein: 40
+    },
+    {
+      id: 'pkg-5hari',
+      name: 'Paket 5 Hari Kerja',
+      boxes: 5,
+      price: 205000,
+      normalUnit: 45000,
+      discountLabel: 'Hemat 9%',
+      badge: 'Pekerja',
+      popular: false,
+      desc: 'Pas untuk Senin–Jumat di kantor atau kampus tanpa ribet cari microwave.',
+      calories: 2150,
+      protein: 200
+    },
+    {
+      id: 'pkg-10hari',
+      name: 'Paket 10 Hari Fokus',
+      boxes: 10,
+      price: 385000,
+      normalUnit: 45000,
+      discountLabel: 'Hemat 14%',
+      badge: 'Paling Laris',
+      popular: true,
+      desc: 'Favorit member fitness & pekerja Dago untuk jaga konsistensi protein harian.',
+      calories: 4300,
+      protein: 420
+    },
+    {
+      id: 'pkg-20hari',
+      name: 'Paket Keluarga / Bulanan',
+      boxes: 20,
+      price: 720000,
+      normalUnit: 45000,
+      discountLabel: 'Hemat 20%',
+      badge: 'Best Value',
+      popular: false,
+      desc: '20 box fleksibel untuk stok makan keluarga atau program bulanan 2x/hari.',
+      calories: 8600,
+      protein: 800
+    }
+  ];
+
+  var STPD_INFO = {
+    all: {
+      title: 'Semua Segmen (Mass Customized Positioning)',
+      text: 'Menjangkau 3 segmen utama urban Bandung dengan satu value core: makanan sehat yang selalu hangat dalam 5 menit.'
+    },
+    pekerja: {
+      title: 'Target: Pekerja Kantoran & Mahasiswa Sibuk',
+      text: 'Alasan targeting: sering lembur/kelas padat & tidak punya akses microwave. Positioning menekankan kecepatan 5 menit, harga harian terjangkau, & rasa lokal anti bosan.'
+    },
+    fitness: {
+      title: 'Target: Fitness Enthusiast & Weight Management',
+      text: 'Alasan targeting: sensitif terhadap gramasi protein & defisit kalori. Positioning menonjolkan transparansi makro lengkap (41–46g protein/box) & rendah minyak.'
+    },
+    keluarga: {
+      title: 'Target: Keluarga Muda Bandung',
+      text: 'Alasan targeting: butuh stok makanan sehat praktis yang disukai berbagai usia. Positioning menyoroti bumbu lokal ramah lidah, higienis, & paket hemat 20 box.'
+    }
+  };
+
+  var NEED_PROFILES = {
+    lembur: {
+      title: 'Mode Lembur / Sibuk: Hangat Cepat Tanpa Stres',
+      badge: 'Kebutuhan Fungsional + Emosional',
+      painPoint: 'Lelah setelah rapat atau tugas, lalu mendapati makanan sehat sudah dingin & hambar karena tidak ada microwave.',
+      solution: 'Kemasan self-heating NutriBox memanaskan makanan dalam 5 menit di meja kerja—hangat emosionalnya bikin nyaman, cepat fungsionalnya hemat waktu.',
+      menuIds: ['ayam-madu-dago', 'pesmol-lembang-keluarga'],
+      pkgId: 'pkg-5hari'
+    },
+    protein: {
+      title: 'Mode Fitness / Kalori: Makro Jelas & Terkontrol',
+      badge: 'Kebutuhan Fungsional + Sosial',
+      painPoint: 'Bingung hitung kalori setiap makan siang dan takut gagal target diet saat makan bareng teman kantor/gym.',
+      solution: 'Tiap box mencantumkan protein & kalori akurat (35–46g P) sehingga kamu tetap percaya diri menjalankan gaya hidup sehat di lingkaran sosialmu.',
+      menuIds: ['sapi-gepuk-sunda', 'dori-sambal-matah'],
+      pkgId: 'pkg-10hari'
+    },
+    travel: {
+      title: 'Mode Bepergian: Makan Sehat Praktis di Mana Saja',
+      badge: 'Kebutuhan Fungsional + Emosional + Sosial',
+      painPoint: 'Terpaksa beli fast food di perjalanan karena repot bawa bekal dingin atau takut tumpah di tas.',
+      solution: 'Seal rapat anti-tumpah & pemanas mandiri membuatmu tetap makan hangat, rapi, dan sehat di mobil, kampus, maupun perjalanan ke Lembang.',
+      menuIds: ['tahu-tempe-ayam', 'chicken-fiesta-bowl'],
+      pkgId: 'pkg-trial'
+    }
+  };
+
+  var AREAS = [
+    { id: 'coblong', name: 'Coblong / Dago', fee: 6000, eta: '20–30 mnt', hub: 'Dekat Kitchen HQ' },
+    { id: 'sukajadi', name: 'Sukajadi', fee: 8000, eta: '25–35 mnt', hub: 'Area PVJ & Gym' },
+    { id: 'bandung-wetan', name: 'Bandung Wetan / Sumurbandung', fee: 8000, eta: '25–40 mnt', hub: 'Pusat Perkantoran' },
+    { id: 'cidadap', name: 'Cidadap / Setiabudi', fee: 9000, eta: '30–40 mnt', hub: 'Koridor Kampus Utara' },
+    { id: 'buah-batu', name: 'Buah Batu', fee: 10000, eta: '35–45 mnt', hub: 'Area Residensial Selatan' },
+    { id: 'arcamanik', name: 'Arcamanik / Antapani', fee: 12000, eta: '40–55 mnt', hub: 'Bandung Timur' }
+  ];
+
+  var PICKUPS = [
+    { id: 'pk-dago', name: 'NutriBox Kitchen Hub (Lokasi Utama)', addr: 'Lihat titik lokasi akurat di Google Maps', mapsUrl: 'https://maps.app.goo.gl/DuTdJR2uBejdg1BB6?g_st=ic', hours: '09.00–19.00 WIB', fee: 0 },
+    { id: 'pk-setiabudi', name: 'Setiabudi Drop Point', addr: 'Jl. Dr. Setiabudi No. 89 (Dekat UPI)', hours: '10.30–18.00 WIB', fee: 0 },
+    { id: 'pk-buahbatu', name: 'Buah Batu Wellness Station', addr: 'Jl. Buah Batu No. 188, Lengkong', hours: '10.30–18.30 WIB', fee: 0 }
+  ];
+
+  // ---------- STATE ----------
+  var state = {
+    segment: 'all',
+    need: 'lembur',
+    fulfillment: 'delivery',
+    selectedAreaId: 'coblong',
+    selectedPickupId: 'pk-dago',
+    cart: [], // { id, name, price, qty, calories, protein, meta }
+    promoApplied: false,
+    chartMode: 'monthly',
+    kwVisible: [true, true, true]
+  };
+
+  // ---------- HELPERS ----------
+  function formatRp(num) {
+    return 'Rp' + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function showToast(msg) {
+    var toast = root.querySelector('#nb-toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('nb-show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      toast.classList.remove('nb-show');
+    }, 2400);
+  }
+
+  function makeSvgPlaceholder(label) {
+    var safe = String(label || 'NutriBox Meal').replace(/[<>&"']/g, '');
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#0f3d2e"/><stop offset="100%" stop-color="#1e6b51"/></linearGradient></defs>' +
+      '<rect width="800" height="560" fill="url(#g)"/>' +
+      '<circle cx="400" cy="250" r="105" fill="#faf9f5" fill-opacity="0.14"/>' +
+      '<circle cx="400" cy="250" r="76" fill="#d96b38" fill-opacity="0.88"/>' +
+      '<text x="400" y="262" text-anchor="middle" font-family="sans-serif" font-size="38" font-weight="700" fill="#ffffff">NB</text>' +
+      '<text x="400" y="405" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="700" fill="#faf9f5">' + safe + '</text>' +
+      '<text x="400" y="442" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#fdeee6">Self-Heating Healthy Bowl • Bandung</text>' +
+      '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  function bindImageFallbacks(container) {
+    var imgs = container.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        img.addEventListener('error', function () {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.src = makeSvgPlaceholder(img.dataset.fallbackLabel || img.alt);
+        });
+      })(imgs[i]);
+    }
+  }
+
+  // ---------- RENDER CUSTOMER NEEDS ----------
+  function renderNeedOutput() {
+    var profile = NEED_PROFILES[state.need];
+    var out = root.querySelector('#nb-need-output');
+    if (!out || !profile) return;
+
+    var recMenus = profile.menuIds.map(function (id) {
+      return MENUS.find(function (m) { return m.id === id; });
+    }).filter(Boolean);
+
+    var recPkg = PACKAGES.find(function (p) { return p.id === profile.pkgId; });
+
+    var menuCardsHtml = recMenus.map(function (m) {
+      return (
+        '<div class="rounded-2xl bg-forest-50 border border-forest-900/10 p-4 flex items-center gap-3.5">' +
+          '<img src="' + m.img + '" alt="' + m.name + '" data-fallback-label="' + m.name + '" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-forest-100" />' +
+          '<div class="min-w-0 flex-1">' +
+            '<span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ' + m.badgeClass + ' mb-1">' + m.segmentLabel + '</span>' +
+            '<h4 class="font-bold text-sm text-forest-950 truncate">' + m.name + '</h4>' +
+            '<p class="text-xs text-muted mt-0.5">' + m.calories + ' kkal • <strong>' + m.protein + 'g P</strong> • ' + formatRp(m.price) + '</p>' +
+            '<button type="button" data-add-menu="' + m.id + '" class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold transition">+ Keranjang</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    var pkgHtml = recPkg ? (
+      '<div class="rounded-2xl bg-ember-50 border border-ember-500/25 p-4 flex flex-col justify-between gap-3 h-full">' +
+        '<div>' +
+          '<span class="text-[10px] font-extrabold uppercase tracking-wider text-ember-600">Paket Direkomendasikan</span>' +
+          '<h4 class="nb-font-display font-bold text-lg text-forest-950 mt-0.5">' + recPkg.name + '</h4>' +
+          '<p class="text-xs text-muted mt-1">' + recPkg.desc + '</p>' +
+        '</div>' +
+        '<div class="flex items-center justify-between gap-2 pt-2 border-t border-ember-500/20">' +
+          '<div><p class="text-xs text-muted">Total</p><p class="font-extrabold text-forest-950">' + formatRp(recPkg.price) + '</p></div>' +
+          '<button type="button" data-add-pkg="' + recPkg.id + '" class="px-3.5 py-2 rounded-full bg-ember-500 hover:bg-ember-600 text-white text-xs font-bold transition">+ Pilih Paket</button>' +
+        '</div>' +
+      '</div>'
+    ) : '';
+
+    out.innerHTML =
+      '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">' +
+        '<div class="lg:col-span-5 space-y-3">' +
+          '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold uppercase tracking-wider">' + profile.badge + '</span>' +
+          '<h3 class="nb-font-display font-bold text-2xl text-forest-950">' + profile.title + '</h3>' +
+          '<div class="space-y-2 text-sm">' +
+            '<p class="text-muted"><strong class="text-red-700">Pain Point:</strong> ' + profile.painPoint + '</p>' +
+            '<p class="text-forest-950"><strong class="text-forest-800">Solusi NutriBox:</strong> ' + profile.solution + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">' +
+          menuCardsHtml +
+          '<div class="sm:col-span-2">' + pkgHtml + '</div>' +
+        '</div>' +
+      '</div>';
+
+    bindImageFallbacks(out);
+
+    var btns = root.querySelectorAll('.nb-need-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var active = btns[i].dataset.need === state.need;
+      if (active) {
+        btns[i].classList.add('border-ember-500', 'ring-2', 'ring-ember-500/20');
+        btns[i].classList.remove('border-forest-900/10');
+      } else {
+        btns[i].classList.remove('border-ember-500', 'ring-2', 'ring-ember-500/20');
+        btns[i].classList.add('border-forest-900/10');
+      }
+    }
+  }
+
+  // ---------- RENDER MENU CATALOG (STPD & Product) ----------
+  function renderMenus() {
+    var grid = root.querySelector('#nb-menu-grid');
+    var infoBox = root.querySelector('#nb-stpd-rationale');
+    if (!grid || !infoBox) return;
+
+    var info = STPD_INFO[state.segment] || STPD_INFO.all;
+    infoBox.innerHTML =
+      '<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-forest-900 text-white text-[11px] font-bold uppercase tracking-wider shrink-0 w-fit">Targeting STPD</span>' +
+      '<p class="text-forest-950"><strong>' + info.title + ':</strong> ' + info.text + '</p>';
+
+    var filtered = state.segment === 'all'
+      ? MENUS
+      : MENUS.filter(function (m) { return m.segment === state.segment; });
+
+    grid.innerHTML = filtered.map(function (m) {
+      return (
+        '<article class="rounded-3xl bg-cream border border-forest-900/10 overflow-hidden shadow-sm hover:shadow-card transition flex flex-col">' +
+          '<div class="relative aspect-[16/11] bg-forest-100 overflow-hidden">' +
+            '<img src="' + m.img + '" alt="' + m.name + '" data-fallback-label="' + m.name + '" class="w-full h-full object-cover hover:scale-105 transition duration-500" />' +
+            '<div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5">' +
+              '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ' + m.badgeClass + '">' + m.segmentLabel + '</span>' +
+              '<span class="px-2.5 py-1 rounded-full bg-white/95 text-forest-950 text-[11px] font-bold shadow-sm">Self-Heating 5m</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="p-5 flex-1 flex flex-col gap-3.5">' +
+            '<div class="space-y-1.5">' +
+              '<h3 class="nb-font-display font-bold text-lg text-forest-950 leading-snug">' + m.name + '</h3>' +
+              '<p class="text-xs text-muted leading-relaxed">' + m.desc + '</p>' +
+            '</div>' +
+            '<div class="grid grid-cols-4 gap-2 text-center bg-white border border-forest-900/10 rounded-2xl p-2.5">' +
+              '<div><p class="text-[10px] font-semibold text-muted uppercase">Kalori</p><p class="text-xs font-extrabold text-forest-950">' + m.calories + '</p></div>' +
+              '<div><p class="text-[10px] font-semibold text-muted uppercase">Protein</p><p class="text-xs font-extrabold text-ember-600">' + m.protein + 'g</p></div>' +
+              '<div><p class="text-[10px] font-semibold text-muted uppercase">Karbo</p><p class="text-xs font-extrabold text-forest-950">' + m.carbs + 'g</p></div>' +
+              '<div><p class="text-[10px] font-semibold text-muted uppercase">Porsi</p><p class="text-xs font-extrabold text-forest-950">' + m.portion + '</p></div>' +
+            '</div>' +
+            '<div class="mt-auto pt-2 flex items-center justify-between gap-2">' +
+              '<div><p class="text-[11px] text-muted">Harga per box</p><p class="nb-font-display font-bold text-xl text-forest-950">' + formatRp(m.price) + '</p></div>' +
+              '<button type="button" data-add-menu="' + m.id + '" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-forest-900 hover:bg-ember-500 text-white text-xs font-bold transition shadow-sm">+ Keranjang</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+
+    bindImageFallbacks(grid);
+
+    var segBtns = root.querySelectorAll('.nb-seg-btn');
+    for (var i = 0; i < segBtns.length; i++) {
+      var isAct = segBtns[i].dataset.segment === state.segment;
+      if (isAct) {
+        segBtns[i].className = 'nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-900 text-white';
+      } else {
+        segBtns[i].className = 'nb-seg-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition bg-forest-50 text-forest-900 border border-forest-900/15 hover:bg-forest-100';
+      }
+    }
+  }
+
+  // ---------- RENDER PACKAGES (Price) ----------
+  function renderPackages() {
+    var grid = root.querySelector('#nb-package-grid');
+    if (!grid) return;
+
+    grid.innerHTML = PACKAGES.map(function (p) {
+      var perBox = Math.round(p.price / p.boxes);
+      var cardCls = p.popular
+        ? 'rounded-3xl bg-forest-900 text-white p-6 shadow-float border-2 border-ember-500 flex flex-col relative'
+        : 'rounded-3xl bg-white text-forest-950 p-6 shadow-sm border border-forest-900/10 flex flex-col';
+      var mutedCls = p.popular ? 'text-white/75' : 'text-muted';
+      var btnCls = p.popular
+        ? 'w-full py-2.5 rounded-full bg-ember-500 hover:bg-ember-600 text-white font-bold text-xs transition'
+        : 'w-full py-2.5 rounded-full bg-forest-900 hover:bg-forest-800 text-white font-bold text-xs transition';
+      var chipCls = p.popular
+        ? 'bg-ember-500 text-white'
+        : 'bg-ember-50 text-ember-600 border border-ember-500/20';
+
+      return (
+        '<article class="' + cardCls + '">' +
+          '<div class="flex items-center justify-between gap-2 mb-4">' +
+            '<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ' + chipCls + '">' + p.badge + '</span>' +
+            '<span class="text-[11px] font-bold ' + (p.popular ? 'text-ember-400' : 'text-forest-800') + '">' + p.discountLabel + '</span>' +
+          '</div>' +
+          '<h3 class="nb-font-display font-bold text-xl">' + p.name + '</h3>' +
+          '<p class="text-xs ' + mutedCls + ' mt-1.5 flex-1">' + p.desc + '</p>' +
+          '<div class="my-5 pt-4 border-t ' + (p.popular ? 'border-white/15' : 'border-forest-900/10') + '">' +
+            '<p class="nb-font-display font-bold text-3xl">' + formatRp(p.price) + '</p>' +
+            '<p class="text-xs ' + mutedCls + ' mt-1">≈ <strong>' + formatRp(perBox) + '</strong> / porsi (' + p.boxes + ' box)</p>' +
+          '</div>' +
+          '<button type="button" data-add-pkg="' + p.id + '" class="' + btnCls + '">Pilih Paket ke Keranjang</button>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  // ---------- CALCULATOR ----------
+  function computeCustomPackage(boxes) {
+    var unit = 45000;
+    var tier = 'Harga Satuan / Trial';
+    if (boxes >= 20) {
+      unit = 36000;
+      tier = 'Tier Bulanan / Keluarga';
+    } else if (boxes >= 10) {
+      unit = 38500;
+      tier = 'Tier 10 Hari Fokus';
+    } else if (boxes >= 5) {
+      unit = 41000;
+      tier = 'Tier 5 Hari Kerja';
+    }
+    var total = boxes * unit;
+    var normal = boxes * 45000;
+    var savings = Math.max(0, normal - total);
+    var discPct = Math.round((savings / normal) * 100);
+    return { boxes: boxes, unit: unit, total: total, savings: savings, discPct: discPct, tier: tier };
+  }
+
+  function updateCalculator() {
+    var slider = root.querySelector('#nb-calc-boxes');
+    var freqEl = root.querySelector('#nb-calc-freq');
+    var protEl = root.querySelector('#nb-calc-protein');
+    if (!slider || !freqEl || !protEl) return;
+
+    var boxes = parseInt(slider.value, 10) || 10;
+    var freq = parseInt(freqEl.value, 10) || 1;
+    var protPerBox = parseInt(protEl.value, 10) || 42;
+    var res = computeCustomPackage(boxes);
+
+    root.querySelector('#nb-calc-boxes-label').textContent = boxes + ' Box';
+    root.querySelector('#nb-calc-tier-name').textContent = res.tier;
+    root.querySelector('#nb-calc-discount-badge').textContent = res.discPct > 0 ? 'Hemat ' + res.discPct + '%' : 'Harga Trial';
+    root.querySelector('#nb-calc-unit').textContent = formatRp(res.unit);
+    root.querySelector('#nb-calc-savings').textContent = formatRp(res.savings);
+    root.querySelector('#nb-calc-days').textContent = Math.ceil(boxes / freq) + ' Hari';
+    root.querySelector('#nb-calc-total-protein').textContent = (boxes * protPerBox) + ' g';
+    root.querySelector('#nb-calc-total').textContent = formatRp(res.total);
+  }
+
+  // ---------- PLACE (AREA BANDUNG & PICKUP) ----------
+  function renderPlace() {
+    var areaList = root.querySelector('#nb-area-list');
+    var pickupList = root.querySelector('#nb-pickup-list');
+    var summary = root.querySelector('#nb-place-summary');
+    var locSelect = root.querySelector('#nb-cart-location');
+
+    if (areaList) {
+      areaList.innerHTML = AREAS.map(function (a) {
+        var active = a.id === state.selectedAreaId;
+        var cls = active
+          ? 'border-ember-500 bg-ember-50 ring-2 ring-ember-500/20'
+          : 'border-forest-900/10 bg-white hover:border-forest-700/40';
+        return (
+          '<button type="button" data-area="' + a.id + '" class="nb-area-btn text-left rounded-2xl p-4 border-2 transition ' + cls + '">' +
+            '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-bold text-sm text-forest-950">' + a.name + '</span>' +
+              '<span class="text-xs font-extrabold text-ember-600">' + formatRp(a.fee) + '</span>' +
+            '</div>' +
+            '<p class="text-xs text-muted mt-1">' + a.eta + ' • ' + a.hub + '</p>' +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    if (pickupList) {
+      pickupList.innerHTML = PICKUPS.map(function (p) {
+        var active = p.id === state.selectedPickupId;
+        var cls = active
+          ? 'border-ember-500 bg-ember-50 ring-2 ring-ember-500/20'
+          : 'border-forest-900/10 bg-white hover:border-forest-700/40';
+        var mapsLinkHtml = p.mapsUrl
+          ? '<a href="' + p.mapsUrl + '" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-xs text-ember-600 font-bold underline hover:text-ember-500">Buka di Google Maps →</a>'
+          : '';
+        return (
+          '<div class="rounded-2xl p-4 border-2 transition ' + cls + '">' +
+            '<button type="button" data-pickup="' + p.id + '" class="nb-pickup-btn w-full text-left">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-bold text-sm text-forest-950">' + p.name + '</span>' +
+                '<span class="px-2 py-0.5 rounded-full bg-forest-100 text-forest-900 text-[11px] font-bold">GRATIS</span>' +
+              '</div>' +
+              '<p class="text-xs text-muted mt-1">' + p.addr + ' • ' + p.hours + '</p>' +
+            '</button>' +
+            mapsLinkHtml +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    if (state.fulfillment === 'delivery') {
+      areaList.classList.remove('hidden');
+      pickupList.classList.add('hidden');
+      var selA = AREAS.find(function (a) { return a.id === state.selectedAreaId; }) || AREAS[0];
+      summary.innerHTML =
+        '<div><p class="text-xs text-muted">Area Delivery Dipilih</p><p class="font-bold text-forest-950">' + selA.name + ' (' + selA.eta + ')</p></div>' +
+        '<div class="text-right"><p class="text-xs text-muted">Estimasi Ongkir</p><p class="font-extrabold text-ember-600">' + formatRp(selA.fee) + '</p></div>';
+    } else {
+      areaList.classList.add('hidden');
+      pickupList.classList.remove('hidden');
+      var selP = PICKUPS.find(function (p) { return p.id === state.selectedPickupId; }) || PICKUPS[0];
+      summary.innerHTML =
+        '<div><p class="text-xs text-muted">Pickup Poin Dipilih</p><p class="font-bold text-forest-950">' + selP.name + '</p></div>' +
+        '<div class="text-right"><p class="text-xs text-muted">Biaya</p><p class="font-extrabold text-forest-800">Gratis Ongkir</p></div>';
+    }
+
+    // Update top toggle buttons
+    var fBtns = root.querySelectorAll('.nb-fulfill-btn');
+    for (var i = 0; i < fBtns.length; i++) {
+      var act = fBtns[i].dataset.fulfillment === state.fulfillment;
+      fBtns[i].className = act
+        ? 'nb-fulfill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-forest-900 text-white transition'
+        : 'nb-fulfill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-forest-900 transition';
+    }
+
+    // Update drawer fulfillment buttons & select
+    var dBtns = root.querySelectorAll('.nb-drawer-fulfill');
+    for (var j = 0; j < dBtns.length; j++) {
+      var dAct = dBtns[j].dataset.drawerFulfill === state.fulfillment;
+      dBtns[j].className = dAct
+        ? 'nb-drawer-fulfill py-2 rounded-xl border transition bg-forest-900 text-white border-forest-900'
+        : 'nb-drawer-fulfill py-2 rounded-xl border transition bg-white text-forest-900 border-forest-900/15';
+    }
+
+    if (locSelect) {
+      var list = state.fulfillment === 'delivery' ? AREAS : PICKUPS;
+      var currentId = state.fulfillment === 'delivery' ? state.selectedAreaId : state.selectedPickupId;
+      locSelect.innerHTML = list.map(function (item) {
+        var extra = state.fulfillment === 'delivery' ? ' — ' + formatRp(item.fee) : ' — Gratis';
+        return '<option value="' + item.id + '"' + (item.id === currentId ? ' selected' : '') + '>' + item.name + extra + '</option>';
+      }).join('');
+    }
+
+    // Highlight active SVG node
+    var nodes = root.querySelectorAll('.nb-map-node');
+    for (var k = 0; k < nodes.length; k++) {
+      var circle = nodes[k].querySelector('circle');
+      if (!circle) continue;
+      if (nodes[k].dataset.mapArea === state.selectedAreaId && state.fulfillment === 'delivery') {
+        circle.setAttribute('fill', '#d96b38');
+        circle.setAttribute('r', '12');
+      } else {
+        circle.setAttribute('fill', '#16523e');
+        circle.setAttribute('r', '9');
+      }
+    }
+  }
+
+  // ---------- CART LOGIC ----------
+  function addToCart(item) {
+    var existing = state.cart.find(function (c) { return c.id === item.id; });
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      state.cart.push({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        qty: 1,
+        calories: item.calories || 430,
+        protein: item.protein || 40,
+        meta: item.meta || ''
+      });
+    }
+    renderCart();
+    showToast('✓ ' + item.name + ' ditambahkan');
+  }
+
+  function getShippingInfo() {
+    if (state.fulfillment === 'pickup') {
+      var pk = PICKUPS.find(function (p) { return p.id === state.selectedPickupId; }) || PICKUPS[0];
+      return { label: 'Pickup: ' + pk.name, fee: 0 };
+    }
+    var ar = AREAS.find(function (a) { return a.id === state.selectedAreaId; }) || AREAS[0];
+    return { label: 'Delivery: ' + ar.name + ' (' + ar.eta + ')', fee: ar.fee };
+  }
+
+  function renderCart() {
+    var totalQty = 0;
+    var subtotal = 0;
+    var totalKcal = 0;
+    var totalProt = 0;
+
+    for (var i = 0; i < state.cart.length; i++) {
+      var it = state.cart[i];
+      totalQty += it.qty;
+      subtotal += it.price * it.qty;
+      totalKcal += it.calories * it.qty;
+      totalProt += it.protein * it.qty;
+    }
+
+    var discount = 0;
+    if (state.promoApplied && subtotal > 0) {
+      discount = Math.min(25000, Math.round(subtotal * 0.2));
+    }
+
+    var ship = getShippingInfo();
+    var shippingFee = state.cart.length > 0 ? ship.fee : 0;
+    var grandTotal = Math.max(0, subtotal - discount + shippingFee);
+
+    // Update nav & FAB counters
+    root.querySelector('#nb-nav-cart-count').textContent = totalQty;
+    root.querySelector('#nb-fab-count').textContent = totalQty;
+    root.querySelector('#nb-fab-total').textContent = formatRp(grandTotal);
+
+    var itemsEl = root.querySelector('#nb-cart-items');
+    var macrosEl = root.querySelector('#nb-cart-macros');
+    if (state.cart.length === 0) {
+      itemsEl.innerHTML =
+        '<div class="rounded-2xl bg-white border border-dashed border-forest-900/20 p-6 text-center space-y-2">' +
+          '<p class="font-bold text-sm text-forest-950">Keranjang masih kosong</p>' +
+          '<p class="text-xs text-muted">Pilih menu satuan atau paket langganan untuk melihat perhitungan nutrisi &amp; pesan WhatsApp.</p>' +
+        '</div>';
+      macrosEl.classList.add('hidden');
+    } else {
+      itemsEl.innerHTML = state.cart.map(function (it) {
+        return (
+          '<div class="rounded-2xl bg-white border border-forest-900/10 p-3.5 flex items-start justify-between gap-3">' +
+            '<div class="min-w-0">' +
+              '<p class="font-bold text-sm text-forest-950 leading-snug">' + it.name + '</p>' +
+              '<p class="text-[11px] text-muted mt-0.5">' + (it.meta ? it.meta + ' • ' : '') + formatRp(it.price) + '</p>' +
+              '<div class="inline-flex items-center gap-2 mt-2 bg-forest-50 rounded-full px-2 py-0.5 border border-forest-900/10">' +
+                '<button type="button" data-qty-dec="' + it.id + '" class="w-5 h-5 font-bold text-forest-900 hover:text-ember-600">−</button>' +
+                '<span class="text-xs font-extrabold min-w-[16px] text-center">' + it.qty + '</span>' +
+                '<button type="button" data-qty-inc="' + it.id + '" class="w-5 h-5 font-bold text-forest-900 hover:text-ember-600">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="text-right shrink-0">' +
+              '<p class="font-extrabold text-sm text-forest-950">' + formatRp(it.price * it.qty) + '</p>' +
+              '<button type="button" data-qty-del="' + it.id + '" class="text-[11px] text-red-600 hover:underline mt-2 font-semibold">Hapus</button>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      macrosEl.classList.remove('hidden');
+      root.querySelector('#nb-cart-kcal').textContent = totalKcal.toLocaleString('id-ID') + ' kkal';
+      root.querySelector('#nb-cart-prot').textContent = totalProt + 'g P';
+    }
+
+    root.querySelector('#nb-sum-subtotal').textContent = formatRp(subtotal);
+    var discRow = root.querySelector('#nb-sum-disc-row');
+    if (discount > 0) {
+      discRow.classList.remove('hidden');
+      root.querySelector('#nb-sum-discount').textContent = '-' + formatRp(discount);
+    } else {
+      discRow.classList.add('hidden');
+    }
+    root.querySelector('#nb-sum-shipping').textContent = shippingFee === 0 ? (state.cart.length > 0 ? 'Gratis' : 'Rp0') : formatRp(shippingFee);
+    root.querySelector('#nb-sum-total').textContent = formatRp(grandTotal);
+
+    // Format WhatsApp message
+    var buyerName = (root.querySelector('#nb-buyer-name').value || '').trim() || '-';
+    var buyerNote = (root.querySelector('#nb-buyer-note').value || '').trim() || '-';
+
+    var lines = [
+      'Halo *NutriBox Healthy Catering Bandung*!',
+      'Saya ingin memesan:',
+      ''
+    ];
+    if (state.cart.length === 0) {
+      lines.push('(Belum ada item dipilih — ingin konsultasi menu)');
+    } else {
+      state.cart.forEach(function (it, idx) {
+        lines.push((idx + 1) + '. ' + it.name + ' x' + it.qty + ' = ' + formatRp(it.price * it.qty));
+      });
+    }
+    lines.push('');
+    lines.push('Estimasi Nutrisi: ' + totalKcal.toLocaleString('id-ID') + ' kkal | ' + totalProt + 'g Protein');
+    lines.push('Pengiriman: ' + ship.label);
+    lines.push('Subtotal: ' + formatRp(subtotal));
+    if (discount > 0) lines.push('Promo COBAHANGAT (-20%): -' + formatRp(discount));
+    lines.push('Ongkir: ' + (shippingFee === 0 ? 'Gratis' : formatRp(shippingFee)));
+    lines.push('*Total Bayar: ' + formatRp(grandTotal) + '*');
+    lines.push('');
+    lines.push('Nama: ' + buyerName);
+    lines.push('Catatan: ' + buyerNote);
+    lines.push('(Format simulasi tugas akademik NutriBox)');
+
+    var waText = lines.join('\n');
+    root.querySelector('#nb-wa-preview').textContent = waText;
+    root.querySelector('#nb-wa-checkout').setAttribute('href', 'https://wa.me/' + WA_PHONE + '?text=' + encodeURIComponent(waText));
+  }
+
+  function openCart() {
+    root.querySelector('#nb-cart-backdrop').classList.add('nb-open');
+    root.querySelector('#nb-cart-panel').classList.add('nb-open');
+    root.querySelector('#nb-cart-backdrop').setAttribute('aria-hidden', 'false');
+    renderCart();
+  }
+
+  function closeCart() {
+    root.querySelector('#nb-cart-backdrop').classList.remove('nb-open');
+    root.querySelector('#nb-cart-panel').classList.remove('nb-open');
+    root.querySelector('#nb-cart-backdrop').setAttribute('aria-hidden', 'true');
+  }
+
+  function applyPromoCode(code) {
+    var clean = String(code || '').trim().toUpperCase();
+    var msgEl = root.querySelector('#nb-promo-msg');
+    var inputEl = root.querySelector('#nb-promo-input');
+    if (clean === 'COBAHANGAT') {
+      state.promoApplied = true;
+      if (inputEl) inputEl.value = 'COBAHANGAT';
+      if (msgEl) msgEl.innerHTML = '<span class="text-forest-800 font-bold">✓ Kode COBAHANGAT aktif!</span> Diskon 20% (maks. Rp25.000) diterapkan.';
+      renderCart();
+      showToast('🎉 Promo COBAHANGAT aktif (-20%)');
+    } else {
+      state.promoApplied = false;
+      if (msgEl) msgEl.innerHTML = '<span class="text-red-600 font-semibold">Kode tidak valid.</span> Gunakan kode <strong>COBAHANGAT</strong>.';
+      renderCart();
+    }
+  }
+
+  // ---------- GOOGLE TRENDS CHART.JS ----------
+  var DEFAULT_TRENDS = {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'],
+    datasets: [
+      { label: 'healthy catering Bandung', color: '#0f3d2e', bg: 'rgba(15, 61, 46, 0.10)', data: [76, 62, 58, 52, 68, 74, 65, 82, 85, 72, 69, 64] },
+      { label: 'meal prep', color: '#d96b38', bg: 'rgba(217, 107, 56, 0.10)', data: [95, 84, 71, 66, 79, 82, 78, 88, 91, 80, 77, 73] },
+      { label: 'self heating food', color: '#2d8a68', bg: 'rgba(45, 138, 104, 0.10)', data: [24, 22, 29, 31, 34, 38, 41, 47, 49, 45, 52, 58] }
+    ],
+    sourceLabel: 'Sumber: Snapshot Simulasi Musiman (Skala 0–100)'
+  };
+
+  var activeTrends = JSON.parse(JSON.stringify(DEFAULT_TRENDS));
+  var trendsChart = null;
+
+  function toQuarterlyData(dataObj) {
+    var qLabels = ['Q1 (Jan–Mar)', 'Q2 (Apr–Jun)', 'Q3 (Jul–Sep)', 'Q4 (Okt–Des)'];
+    var qSets = dataObj.datasets.map(function (ds) {
+      var arr = ds.data;
+      var chunkSize = Math.max(1, Math.floor(arr.length / 4));
+      var out = [];
+      for (var q = 0; q < 4; q++) {
+        var slice = arr.slice(q * chunkSize, q === 3 ? arr.length : (q + 1) * chunkSize);
+        var avg = slice.length ? Math.round(slice.reduce(function (a, b) { return a + b; }, 0) / slice.length) : 0;
+        out.push(avg);
+      }
+      return { label: ds.label, color: ds.color, bg: ds.color, data: out };
+    });
+    return { labels: qLabels, datasets: qSets };
+  }
+
+  function renderTrendsChart() {
+    var canvas = root.querySelector('#nb-trends-chart');
+    if (!canvas || typeof Chart === 'undefined') return;
+
+    var isLine = state.chartMode === 'monthly';
+    var src = isLine ? activeTrends : toQuarterlyData(activeTrends);
+
+    var chartDatasets = src.datasets.map(function (ds, idx) {
+      if (!state.kwVisible[idx]) return null;
+      return {
+        label: ds.label,
+        data: ds.data,
+        borderColor: ds.color,
+        backgroundColor: isLine ? ds.bg : ds.color,
+        borderWidth: isLine ? 3 : 0,
+        borderRadius: isLine ? 0 : 8,
+        tension: 0.35,
+        fill: isLine,
+        pointRadius: isLine ? 4 : 0,
+        pointHoverRadius: isLine ? 6 : 0,
+        pointBackgroundColor: '#ffffff',
+        pointBorderColor: ds.color,
+        pointBorderWidth: 2.5
+      };
+    }).filter(Boolean);
+
+    if (trendsChart) {
+      trendsChart.destroy();
+    }
+
+    trendsChart = new Chart(canvas, {
+      type: isLine ? 'line' : 'bar',
+      data: {
+        labels: src.labels,
+        datasets: chartDatasets
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#0a291f',
+            titleColor: '#ffffff',
+            bodyColor: '#fdeee6',
+            padding: 12,
+            cornerRadius: 10
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            grid: { color: 'rgba(15, 61, 46, 0.08)' },
+            ticks: { color: '#526059', font: { size: 11, weight: '600' } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: '#526059', font: { size: 11, weight: '600' } }
+          }
+        }
+      }
+    });
+
+    root.querySelector('#nb-chart-source-label').textContent = activeTrends.sourceLabel;
+
+    // Update mode toggle styles
+    var modeBtns = root.querySelectorAll('.nb-chart-mode');
+    for (var i = 0; i < modeBtns.length; i++) {
+      var act = modeBtns[i].dataset.chartMode === state.chartMode;
+      modeBtns[i].className = act
+        ? 'nb-chart-mode px-4 py-2 rounded-full text-xs font-bold bg-forest-900 text-white transition'
+        : 'nb-chart-mode px-4 py-2 rounded-full text-xs font-bold bg-white border border-forest-900/15 text-forest-900 hover:bg-forest-50 transition';
+    }
+
+    // Update keyword toggle opacity
+    var kwBtns = root.querySelectorAll('.nb-kw-toggle');
+    for (var j = 0; j < kwBtns.length; j++) {
+      var idx = parseInt(kwBtns[j].dataset.kwIndex, 10);
+      kwBtns[j].style.opacity = state.kwVisible[idx] ? '1' : '0.4';
+      var lbl = activeTrends.datasets[idx] ? activeTrends.datasets[idx].label : '';
+      if (lbl) {
+        var dot = kwBtns[j].querySelector('span');
+        kwBtns[j].innerHTML = '';
+        if (dot) kwBtns[j].appendChild(dot);
+        kwBtns[j].appendChild(document.createTextNode(' "' + lbl + '"'));
+      }
+    }
+  }
+
+  function parseGoogleTrendsCsv(text) {
+    var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var headerIdx = -1;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].indexOf(',') !== -1 && (lines[i].toLowerCase().indexOf('week') === 0 || lines[i].toLowerCase().indexOf('month') === 0 || lines[i].toLowerCase().indexOf('day') === 0 || lines[i].toLowerCase().indexOf('minggu') === 0 || lines[i].toLowerCase().indexOf('bulan') === 0)) {
+        headerIdx = i;
+        break;
+      }
+    }
+    if (headerIdx === -1) return null;
+
+    var headers = lines[headerIdx].split(',').map(function (h) { return h.replace(/^"|"$/g, '').trim(); });
+    var seriesCount = Math.min(3, headers.length - 1);
+    if (seriesCount < 1) return null;
+
+    var labels = [];
+    var cols = [[], [], []];
+    for (var r = headerIdx + 1; r < lines.length; r++) {
+      var parts = lines[r].split(',');
+      if (parts.length < 2) continue;
+      labels.push(parts[0].replace(/^"|"$/g, '').trim());
+      for (var c = 0; c < seriesCount; c++) {
+        var val = parseFloat(String(parts[c + 1] || '0').replace('<1', '0.5'));
+        cols[c].push(isNaN(val) ? 0 : val);
+      }
+    }
+    if (labels.length < 2) return null;
+
+    var palette = [
+      { color: '#0f3d2e', bg: 'rgba(15, 61, 46, 0.10)' },
+      { color: '#d96b38', bg: 'rgba(217, 107, 56, 0.10)' },
+      { color: '#2d8a68', bg: 'rgba(45, 138, 104, 0.10)' }
+    ];
+    var datasets = [];
+    for (var s = 0; s < seriesCount; s++) {
+      datasets.push({
+        label: headers[s + 1].replace(/:.*$/, '').trim(),
+        color: palette[s].color,
+        bg: palette[s].bg,
+        data: cols[s]
+      });
+    }
+    return { labels: labels, datasets: datasets, sourceLabel: 'Sumber: File CSV Google Trends yang Diimpor' };
+  }
+
+  // ---------- EVENT DELEGATION ----------
+  root.addEventListener('click', function (e) {
+    var target = e.target.closest('button, a, .nb-map-node');
+    if (!target) return;
+
+    var action = target.dataset.action;
+    if (action === 'open-cart') {
+      openCart();
+      return;
+    }
+    if (action === 'close-cart') {
+      closeCart();
+      return;
+    }
+    if (action === 'dismiss-bar') {
+      var bar = root.querySelector('#nb-promo-bar');
+      if (bar) bar.classList.add('hidden');
+      return;
+    }
+    if (action === 'apply-promo-top') {
+      applyPromoCode('COBAHANGAT');
+      openCart();
+      return;
+    }
+    if (action === 'claim-trial') {
+      var trial = PACKAGES.find(function (p) { return p.id === 'pkg-trial'; });
+      if (trial) {
+        addToCart({
+          id: trial.id,
+          name: trial.name,
+          price: trial.price,
+          calories: trial.calories,
+          protein: trial.protein,
+          meta: '1 Box + Extra Pad'
+        });
+      }
+      applyPromoCode('COBAHANGAT');
+      openCart();
+      return;
+    }
+    if (action === 'toggle-mobile-nav') {
+      root.querySelector('#nb-mobile-nav').classList.toggle('hidden');
+      return;
+    }
+
+    if (target.classList.contains('nb-mobile-link')) {
+      root.querySelector('#nb-mobile-nav').classList.add('hidden');
+    }
+
+    // Need Selector
+    if (target.dataset.need) {
+      state.need = target.dataset.need;
+      renderNeedOutput();
+      return;
+    }
+
+    // Segment Filter
+    if (target.dataset.segment) {
+      state.segment = target.dataset.segment;
+      renderMenus();
+      return;
+    }
+
+    // Add Menu
+    if (target.dataset.addMenu) {
+      var m = MENUS.find(function (x) { return x.id === target.dataset.addMenu; });
+      if (m) {
+        addToCart({
+          id: m.id,
+          name: m.name,
+          price: m.price,
+          calories: m.calories,
+          protein: m.protein,
+          meta: m.calories + ' kkal • ' + m.protein + 'g P'
+        });
+      }
+      return;
+    }
+
+    // Add Package
+    if (target.dataset.addPkg) {
+      var p = PACKAGES.find(function (x) { return x.id === target.dataset.addPkg; });
+      if (p) {
+        addToCart({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          calories: p.calories,
+          protein: p.protein,
+          meta: p.boxes + ' Box Paket'
+        });
+      }
+      return;
+    }
+
+    // Fulfillment Toggle
+    if (target.dataset.fulfillment) {
+      state.fulfillment = target.dataset.fulfillment;
+      renderPlace();
+      renderCart();
+      return;
+    }
+    if (target.dataset.drawerFulfill) {
+      state.fulfillment = target.dataset.drawerFulfill;
+      renderPlace();
+      renderCart();
+      return;
+    }
+
+    // Area / Pickup Select
+    if (target.dataset.area) {
+      state.selectedAreaId = target.dataset.area;
+      state.fulfillment = 'delivery';
+      renderPlace();
+      renderCart();
+      showToast('Area delivery diperbarui');
+      return;
+    }
+    if (target.dataset.mapArea) {
+      state.selectedAreaId = target.dataset.mapArea;
+      state.fulfillment = 'delivery';
+      renderPlace();
+      renderCart();
+      showToast('Zona Bandung dipilih');
+      return;
+    }
+    if (target.dataset.pickup) {
+      state.selectedPickupId = target.dataset.pickup;
+      state.fulfillment = 'pickup';
+      renderPlace();
+      renderCart();
+      showToast('Pickup poin dipilih (Gratis Ongkir)');
+      return;
+    }
+
+    // Cart Qty Actions
+    if (target.dataset.qtyInc) {
+      var inc = state.cart.find(function (c) { return c.id === target.dataset.qtyInc; });
+      if (inc) inc.qty += 1;
+      renderCart();
+      return;
+    }
+    if (target.dataset.qtyDec) {
+      var dec = state.cart.find(function (c) { return c.id === target.dataset.qtyDec; });
+      if (dec) {
+        dec.qty -= 1;
+        if (dec.qty <= 0) {
+          state.cart = state.cart.filter(function (c) { return c.id !== dec.id; });
+        }
+      }
+      renderCart();
+      return;
+    }
+    if (target.dataset.qtyDel) {
+      state.cart = state.cart.filter(function (c) { return c.id !== target.dataset.qtyDel; });
+      renderCart();
+      return;
+    }
+
+    // Chart mode toggle
+    if (target.dataset.chartMode) {
+      state.chartMode = target.dataset.chartMode;
+      renderTrendsChart();
+      return;
+    }
+
+    // Keyword visibility toggle
+    if (target.dataset.kwIndex !== undefined) {
+      var kIdx = parseInt(target.dataset.kwIndex, 10);
+      var visibleCount = state.kwVisible.filter(Boolean).length;
+      if (state.kwVisible[kIdx] && visibleCount <= 1) {
+        showToast('Minimal 1 kata kunci harus tampil');
+        return;
+      }
+      state.kwVisible[kIdx] = !state.kwVisible[kIdx];
+      renderTrendsChart();
+      return;
+    }
+
+    // Jump from Matriks Ceklis
+    if (target.dataset.jump) {
+      var dest = root.querySelector(target.dataset.jump);
+      if (dest) {
+        dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        dest.classList.remove('nb-spotlight');
+        void dest.offsetWidth;
+        dest.classList.add('nb-spotlight');
+      }
+    }
+  });
+
+  // Backdrop click to close cart
+  root.querySelector('#nb-cart-backdrop').addEventListener('click', function (e) {
+    if (e.target === e.currentTarget) closeCart();
+  });
+
+  // Escape key closes cart
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeCart();
+  });
+
+  // Calculator inputs & add button
+  root.querySelector('#nb-calc-boxes').addEventListener('input', updateCalculator);
+  root.querySelector('#nb-calc-freq').addEventListener('change', updateCalculator);
+  root.querySelector('#nb-calc-protein').addEventListener('change', updateCalculator);
+  root.querySelector('#nb-calc-add-btn').addEventListener('click', function () {
+    var boxes = parseInt(root.querySelector('#nb-calc-boxes').value, 10) || 10;
+    var protPerBox = parseInt(root.querySelector('#nb-calc-protein').value, 10) || 42;
+    var res = computeCustomPackage(boxes);
+    addToCart({
+      id: 'custom-' + boxes + '-' + protPerBox,
+      name: 'Paket Kustom ' + boxes + ' Box (' + protPerBox + 'g P/box)',
+      price: res.total,
+      calories: boxes * 435,
+      protein: boxes * protPerBox,
+      meta: res.tier
+    });
+    openCart();
+  });
+
+  // Drawer location select sync
+  root.querySelector('#nb-cart-location').addEventListener('change', function (e) {
+    if (state.fulfillment === 'delivery') {
+      state.selectedAreaId = e.target.value;
+    } else {
+      state.selectedPickupId = e.target.value;
+    }
+    renderPlace();
+    renderCart();
+  });
+
+  // Promo button inside cart
+  root.querySelector('#nb-promo-apply').addEventListener('click', function () {
+    applyPromoCode(root.querySelector('#nb-promo-input').value);
+  });
+
+  // Live update WA message preview when typing name/notes
+  root.querySelector('#nb-buyer-name').addEventListener('input', renderCart);
+  root.querySelector('#nb-buyer-note').addEventListener('input', renderCart);
+
+  // Copy WA message
+  root.querySelector('#nb-copy-wa').addEventListener('click', function () {
+    var txt = root.querySelector('#nb-wa-preview').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        showToast('✓ Format pesan WhatsApp disalin!');
+      }).catch(function () {
+        showToast('Salin manual dari kotak preview di atas');
+      });
+    } else {
+      showToast('Salin manual dari kotak preview di atas');
+    }
+  });
+
+  // Toggle Matrix Ceklis
+  root.querySelector('#nb-toggle-matrix').addEventListener('click', function (e) {
+    var body = root.querySelector('#nb-matrix-body');
+    var hidden = body.classList.toggle('hidden');
+    e.currentTarget.textContent = hidden ? 'Tampilkan Tabel' : 'Sembunyikan Tabel';
+  });
+
+  // CSV Import handler for Google Trends
+  root.querySelector('#nb-csv-input').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var parsed = parseGoogleTrendsCsv(String(ev.target.result || ''));
+      if (!parsed) {
+        showToast('Format CSV tidak dikenali. Gunakan export "Interest over time" Google Trends.');
+        return;
+      }
+      activeTrends = parsed;
+      state.kwVisible = [true, parsed.datasets.length > 1, parsed.datasets.length > 2];
+      root.querySelector('#nb-csv-reset').classList.remove('hidden');
+      renderTrendsChart();
+      showToast('✓ Data CSV Google Trends berhasil dimuat!');
+    };
+    reader.readAsText(file);
+  });
+
+  root.querySelector('#nb-csv-reset').addEventListener('click', function () {
+    activeTrends = JSON.parse(JSON.stringify(DEFAULT_TRENDS));
+    state.kwVisible = [true, true, true];
+    root.querySelector('#nb-csv-input').value = '';
+    root.querySelector('#nb-csv-reset').classList.add('hidden');
+    renderTrendsChart();
+    showToast('Kembali ke data simulasi awal');
+  });
+
+  // ---------- INITIAL RENDER ----------
+  bindImageFallbacks(root);
+  renderNeedOutput();
+  renderMenus();
+  renderPackages();
+  updateCalculator();
+  renderPlace();
+  renderCart();
+
+  // Wait briefly if Chart.js is still loading asynchronously
+  if (typeof Chart !== 'undefined') {
+    renderTrendsChart();
+  } else {
+    window.addEventListener('load', renderTrendsChart);
+  }
+})();
+</script>
+
+<!-- =========================================================================
+  AKHIR COPY UNTUK WORDPRESS
+========================================================================== -->
+
+</body>
+</html>
